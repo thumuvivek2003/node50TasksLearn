@@ -2936,3 +2936,285 @@ By completing this task, you now:
 ⚡ Next (Task 20) will likely be about **Template Engines** (like EJS, Pug, or Handlebars) to render dynamic pages.
 
 👉 Do you want me to extend this example by adding **EJS templating** so you can render variables dynamically instead of plain HTML?
+
+Perfect 👍 You’ve reached **Task 20: Template Engines** — this is where your Express apps become truly **dynamic**, allowing you to generate HTML based on data instead of serving only static files.
+
+Let’s go step by step.
+
+---
+
+# 🔹 Task 20: Template Engines
+
+## 1. **What is a Template Engine?**
+
+A **template engine** lets you:
+
+* Write HTML pages that include placeholders (variables, loops, conditionals).
+* At runtime, Express replaces placeholders with real data and sends the **rendered HTML** to the browser.
+
+👉 This means you can **render dynamic HTML** like user profiles, product lists, blog posts, etc.
+
+Popular template engines in Node.js:
+
+* **EJS (Embedded JavaScript)** → Easy, looks like normal HTML.
+* **Pug (formerly Jade)** → Clean syntax, less HTML noise.
+* **Handlebars (hbs)** → Logic-less templating, mustache-style.
+
+We’ll use **EJS** here (beginner-friendly, widely used).
+
+---
+
+## 2. **Setup Project with EJS**
+
+1. Create a folder:
+
+   ```bash
+   mkdir ejs-demo
+   cd ejs-demo
+   npm init -y
+   npm install express ejs
+   ```
+
+2. Project structure:
+
+   ```
+   ejs-demo/
+   ├── views/
+   │   ├── index.ejs
+   │   └── users.ejs
+   └── app.js
+   ```
+
+---
+
+## 3. **Configure Express to Use EJS**
+
+📄 `app.js`
+
+```js
+const express = require("express");
+const app = express();
+const port = 3000;
+
+// Set EJS as the template engine
+app.set("view engine", "ejs");
+
+// Routes
+app.get("/", (req, res) => {
+  res.render("index", { title: "Home Page", message: "Hello from EJS 🚀" });
+});
+
+app.get("/users", (req, res) => {
+  const users = [
+    { name: "Vivek", age: 22 },
+    { name: "Ravi", age: 25 },
+    { name: "Sneha", age: 21 }
+  ];
+  res.render("users", { users });
+});
+
+app.listen(port, () => {
+  console.log(`Server running at http://localhost:${port}`);
+});
+```
+
+---
+
+## 4. **Create EJS Templates**
+
+📄 `views/index.ejs`
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= title %></title>
+</head>
+<body>
+  <h1><%= message %></h1>
+  <p>This is rendered dynamically 🎉</p>
+  <a href="/users">See Users</a>
+</body>
+</html>
+```
+
+📄 `views/users.ejs`
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User List</title>
+</head>
+<body>
+  <h1>All Users 👥</h1>
+  <ul>
+    <% users.forEach(user => { %>
+      <li><%= user.name %> - Age: <%= user.age %></li>
+    <% }) %>
+  </ul>
+  <a href="/">Go Back</a>
+</body>
+</html>
+```
+
+---
+
+## 5. **Run the App**
+
+```bash
+node app.js
+```
+
+* Visit [http://localhost:3000](http://localhost:3000) → “Hello from EJS 🚀”
+* Visit [http://localhost:3000/users](http://localhost:3000/users) → User list rendered dynamically 🎉
+
+---
+
+## 6. **Key EJS Syntax**
+
+* `<%= variable %>` → Output value (escaped for safety).
+* `<%- html %>` → Output raw HTML (not escaped).
+* `<% code %>` → Run JS code (loops, conditionals, etc).
+
+Example:
+
+```ejs
+<% if(users.length > 0) { %>
+  <p>We have <%= users.length %> users.</p>
+<% } else { %>
+  <p>No users found.</p>
+<% } %>
+```
+
+---
+
+## 7. **Other Template Engines (optional)**
+
+* **Pug**:
+
+  ```bash
+  npm install pug
+  app.set("view engine", "pug");
+  ```
+* **Handlebars (hbs)**:
+
+  ```bash
+  npm install hbs
+  app.set("view engine", "hbs");
+  ```
+
+---
+
+# 🔹 Outcomes
+
+By completing this task, you now:
+
+* ✅ Understand what template engines are.
+* ✅ Can configure Express with **EJS**.
+* ✅ Can render **dynamic HTML** using variables and loops.
+* ✅ Built a **small website with multiple pages**.
+
+---
+
+⚡ Next (Task 21) will likely involve **Working with Forms (GET/POST requests + body parsing)**.
+
+👉 Do you want me to extend this example by adding a **form where users can submit their name and age, and it dynamically updates the user list**? That way you practice **POST + template rendering** together.
+
+
+# Question how to write res.render(__dirname + "/views/index", { title: "Home Page", message: "Hello from EJS 🚀" }); and   res.render(__dirname + "/views/users", { users }); using path 
+Perfect question 👌 You’re mixing **absolute paths** with `res.render`, but `res.render` expects **view names relative to your `views` setting**, not raw file paths. That’s why we use Node’s `path` module to configure it cleanly.
+
+---
+
+### 🚫 Wrong way
+
+```js
+res.render(__dirname + "/views/index", { title: "Home Page" });
+```
+
+This works sometimes, but it’s messy and not portable.
+
+---
+
+### ✅ Correct way using `path`
+
+1. **Set the views directory once**
+
+```js
+const path = require("path");
+
+// Tell Express where to find the EJS templates
+app.set("views", path.join(__dirname, "views"));
+app.set("view engine", "ejs");
+```
+
+Now Express knows that all `res.render()` calls should look inside `__dirname/views`.
+
+---
+
+2. **Render pages (no need for full path)**
+
+```js
+// index.ejs
+app.get("/", (req, res) => {
+  res.render("index", {
+    title: "Home Page",
+    message: "Hello from EJS 🚀"
+  });
+});
+
+// users.ejs
+app.get("/users", (req, res) => {
+  const users = ["Alice", "Bob", "Charlie"];
+  res.render("users", { users });
+});
+```
+
+---
+
+### 3. Example folder structure
+
+```
+project/
+ ├─ app.js
+ ├─ views/
+ │   ├─ index.ejs
+ │   └─ users.ejs
+```
+
+---
+
+### 🔑 Why use `path.join` instead of `__dirname + ...`?
+
+* Handles **different OS path separators** (`/` vs `\`).
+* Keeps code cleaner → you don’t repeat `__dirname` everywhere.
+* Works better if you later move views into another folder.
+
+---
+
+✅ **So final code:**
+
+```js
+const path = require("path");
+const express = require("express");
+const app = express();
+
+app.set("views", path.join(__dirname, "views"));
+app.set("view engine", "ejs");
+
+app.get("/", (req, res) => {
+  res.render("index", { title: "Home Page", message: "Hello from EJS 🚀" });
+});
+
+app.get("/users", (req, res) => {
+  const users = ["Alice", "Bob", "Charlie"];
+  res.render("users", { users });
+});
+
+app.listen(3000, () => console.log("Server running on port 3000"));
+```
+
+---
+
+👉 Do you also want me to show you how to keep **partials** (like `header.ejs`, `footer.ejs`) in a `partials/` subfolder and include them inside `index.ejs` and `users.ejs`?
