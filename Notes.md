@@ -794,3 +794,136 @@ const os = require('os');     // Operating system info
 If you want, I can make a **mini challenge for Task 6** where you create **3 modules** (math, string, date) and use them in a single app.js file to practice exporting/importing.
 
 Do you want me to create that challenge?
+
+
+
+Perfect! Let’s go step by step for **Task 7: File System (fs) Module**. This is an important task because **Node.js is often used for server-side apps** where you need to **read and write files**.
+
+---
+
+## ✅ Step 1: What is the `fs` Module?
+
+* `fs` stands for **File System**.
+* It is a **built-in Node.js module**, so you **don’t need to install anything**.
+* It allows you to:
+
+  * Read files
+  * Write files
+  * Append to files
+  * Delete files
+  * Work **synchronously** or **asynchronously**
+
+> Async is recommended in Node.js to **avoid blocking the event loop**.
+
+---
+
+## ✅ Step 2: Import the `fs` Module
+
+```js
+const fs = require('fs');
+```
+
+---
+
+## ✅ Step 3: Reading Files
+
+### 1. Synchronous Read (Blocks code execution)
+
+```js
+const data = fs.readFileSync('hello.txt', 'utf-8'); // 'utf-8' to get string
+console.log("File Content:", data);
+```
+
+* Node.js **waits until file is read** before executing next lines.
+
+---
+
+### 2. Asynchronous Read (Non-blocking)
+
+```js
+fs.readFile('hello.txt', 'utf-8', (err, data) => {
+    if(err) {
+        console.error("Error reading file:", err);
+    } else {
+        console.log("File Content:", data);
+    }
+});
+```
+
+* Node.js **does not wait**; it executes other code while reading the file.
+* `err` is always the **first parameter** in Node.js callbacks.
+
+---
+
+## ✅ Step 4: Writing Files
+
+### 1. Synchronous Write
+
+```js
+fs.writeFileSync('example.txt', 'Hello, Node.js FS Module!');
+console.log("File written successfully!");
+```
+
+* Creates `example.txt` if it doesn’t exist, or **overwrites** if it exists.
+
+---
+
+### 2. Asynchronous Write
+
+```js
+fs.writeFile('example2.txt', 'Async Write Example', (err) => {
+    if(err) console.error(err);
+    else console.log("Async file written successfully!");
+});
+```
+
+---
+
+## ✅ Step 5: Appending to Files
+
+```js
+fs.appendFileSync('example.txt', '\nAppended Text');
+console.log("Text appended successfully!");
+```
+
+Or asynchronously:
+
+```js
+fs.appendFile('example.txt', '\nAsync Append Text', (err) => {
+    if(err) console.error(err);
+    else console.log("Async append done!");
+});
+```
+
+---
+
+## ✅ Step 6: Deleting Files
+
+```js
+fs.unlinkSync('example2.txt'); // Sync
+fs.unlink('example2.txt', (err) => { // Async
+    if(err) console.error(err);
+    else console.log("File deleted!");
+});
+```
+
+---
+
+## ✅ Step 7: Outcomes
+
+* You understand **how to read, write, append, and delete files**.
+* Can use **sync methods for small scripts** and **async methods for production**.
+* Prepared for **Task 8: Path Module**, which helps handle file paths safely.
+
+---
+
+💡 **Pro Tip:**
+
+* **Avoid synchronous methods** (`readFileSync`, `writeFileSync`) in **real apps**, because they **block the event loop**.
+* Use **asynchronous methods** with callbacks, promises, or `async/await`.
+
+---
+
+If you want, I can make a **mini project exercise for Task 7**, like a **small Node.js app that logs user input to a file and reads it**, so you can practice all fs methods together.
+
+Do you want me to create that project?
