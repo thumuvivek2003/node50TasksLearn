@@ -346,3 +346,145 @@ This shows you can **use variables, strings, and logic** just like in browser Ja
 If you want, I can give you a **mini challenge for Task 3** to practice more, which will help you really master running scripts and using variables in Node.js.
 
 Do you want me to give that challenge?
+
+
+
+Perfect! Let’s go step by step for **Task 4: REPL Basics**. This is a **very important task** because the REPL allows you to **experiment with Node.js quickly without writing a file**.
+
+---
+
+## ✅ Step 1: What is REPL?
+
+* **REPL** stands for **Read-Eval-Print Loop**.
+
+* It’s an interactive environment that lets you:
+
+  1. **Read** your input (code typed in terminal)
+  2. **Eval**uate it (execute code)
+  3. **Print** the result
+  4. **Loop** back to read new input
+
+* Think of it as a **JavaScript playground in your terminal**.
+
+---
+
+## ✅ Step 2: Start Node.js REPL
+
+1. Open your terminal.
+2. Type:
+
+```bash
+node
+```
+
+3. You’ll see something like this:
+
+```
+>
+```
+
+* This is the REPL prompt, waiting for your input.
+
+---
+
+## ✅ Step 3: Test Simple Commands
+
+Type JavaScript directly:
+
+```js
+> console.log("Hello from REPL")
+Hello from REPL
+undefined
+```
+
+* `console.log()` prints text.
+* `undefined` is returned because `console.log` doesn’t return a value.
+
+Try some math:
+
+```js
+> 5 + 10
+15
+> 7 * 8
+56
+```
+
+* REPL **evaluates expressions instantly**.
+
+---
+
+## ✅ Step 4: Declare Variables and Functions
+
+```js
+> let name = "Vivek"
+undefined
+> name
+'Vivek'
+
+> function greet() { return "Hello " + name }
+undefined
+> greet()
+'Hello Vivek'
+```
+
+* You can test **variables, functions, objects, arrays**, etc.
+
+---
+
+## ✅ Step 5: Use Node.js Modules in REPL
+
+Example: Using `fs` module to read files.
+
+```js
+> const fs = require('fs')
+undefined
+> fs.readFileSync('hello.js', 'utf-8')
+'console.log("Hello, Node.js World!");\n'
+```
+
+* You can **require modules** and experiment quickly without creating scripts.
+
+---
+
+## ✅ Step 6: Useful REPL Commands
+
+Inside REPL, you can use:
+
+| Command             | Description                    |
+| ------------------- | ------------------------------ |
+| `.exit`             | Exit the REPL                  |
+| `.help`             | Show help menu                 |
+| `.load filename.js` | Load a JS file into REPL       |
+| `.save filename.js` | Save REPL session into a file  |
+| `.clear`            | Reset context, clear variables |
+
+Example:
+
+```js
+> .help
+```
+
+---
+
+## ✅ Step 7: Exiting REPL
+
+* Type `.exit` or press `Ctrl + C` twice.
+
+---
+
+## ✅ Step 8: Outcomes (What you achieve after this task)
+
+* Understand **what REPL is and how it works**.
+* Can **test JavaScript snippets quickly** without creating files.
+* Learn to **experiment with Node.js modules and functions** interactively.
+* Ready for **Task 5: Global Objects**.
+
+---
+
+💡 **Pro Tip:** Use REPL often to test small ideas, debug functions, or explore Node.js modules. It’s like having a **mini Node.js playground in your terminal**.
+
+---
+
+If you want, I can create a **small REPL exercise set** for you, so you can practice variables, modules, and functions interactively and master it fast.
+
+Do you want me to do that?
