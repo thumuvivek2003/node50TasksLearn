@@ -927,3 +927,172 @@ fs.unlink('example2.txt', (err) => { // Async
 If you want, I can make a **mini project exercise for Task 7**, like a **small Node.js app that logs user input to a file and reads it**, so you can practice all fs methods together.
 
 Do you want me to create that project?
+
+
+
+Perfect! Let’s go step by step for **Task 8: Path Module**. This module is important because **file paths can be different across operating systems**, and Node.js provides utilities to **handle paths safely and consistently**.
+
+---
+
+## ✅ Step 1: What is the `path` Module?
+
+* `path` is a **built-in Node.js module**.
+* It helps with:
+
+  * Joining paths
+  * Resolving absolute paths
+  * Extracting directory, file name, and extension
+* Prevents issues like:
+
+  * Using `/` on Linux/macOS vs `\` on Windows
+
+```js
+const path = require('path');
+```
+
+---
+
+## ✅ Step 2: Commonly Used `path` Methods
+
+### 1. `path.join()`
+
+* Joins path segments safely.
+
+```js
+const fullPath = path.join(__dirname, 'files', 'example.txt');
+console.log(fullPath);
+```
+
+* Example Output (Windows):
+
+```
+C:\Users\Vivek\nodejs-tutorial\files\example.txt
+```
+
+* Output (Linux/macOS):
+
+```
+/home/vivek/nodejs-tutorial/files/example.txt
+```
+
+---
+
+### 2. `path.resolve()`
+
+* Converts a relative path to an **absolute path**.
+
+```js
+const absPath = path.resolve('files', 'example.txt');
+console.log(absPath);
+```
+
+* Node resolves it **from current working directory**.
+
+---
+
+### 3. `path.basename()`
+
+* Returns **file name** from a path:
+
+```js
+console.log(path.basename('/home/vivek/nodejs-tutorial/files/example.txt'));
+// Output: example.txt
+```
+
+---
+
+### 4. `path.dirname()`
+
+* Returns **directory path** without the file name:
+
+```js
+console.log(path.dirname('/home/vivek/nodejs-tutorial/files/example.txt'));
+// Output: /home/vivek/nodejs-tutorial/files
+```
+
+---
+
+### 5. `path.extname()`
+
+* Returns the **file extension**:
+
+```js
+console.log(path.extname('/home/vivek/nodejs-tutorial/files/example.txt'));
+// Output: .txt
+```
+
+---
+
+### 6. `path.parse()`
+
+* Returns an object with `root`, `dir`, `base`, `ext`, `name`:
+
+```js
+const parsed = path.parse('/home/vivek/nodejs-tutorial/files/example.txt');
+console.log(parsed);
+```
+
+Output:
+
+```json
+{
+  root: "/",
+  dir: "/home/vivek/nodejs-tutorial/files",
+  base: "example.txt",
+  ext: ".txt",
+  name: "example"
+}
+```
+
+---
+
+### 7. `path.isAbsolute()`
+
+* Checks if a path is **absolute**:
+
+```js
+console.log(path.isAbsolute('/home/vivek/file.txt')); // true
+console.log(path.isAbsolute('file.txt'));            // false
+```
+
+---
+
+## ✅ Step 3: Practical Example with `fs` and `path`
+
+```js
+const fs = require('fs');
+const path = require('path');
+
+const filePath = path.join(__dirname, 'files', 'example.txt');
+
+// Write file safely
+fs.writeFileSync(filePath, 'Hello, Path Module!');
+
+// Read file safely
+const content = fs.readFileSync(filePath, 'utf-8');
+console.log(content);
+```
+
+* Using `path.join` ensures your code works on **any OS**.
+
+---
+
+## ✅ Step 4: Outcomes
+
+* Understand **how to work with paths safely**.
+* Can **join, parse, get file name, directory, and extension**.
+* Can **use paths in file operations** safely across OS.
+* Prepared for **Task 9: OS Module**, which gives system-level info.
+
+---
+
+💡 **Pro Tip:**
+
+* Always use `path.join` or `path.resolve` instead of manually writing file paths.
+* This avoids **cross-platform bugs** (Windows vs Linux/macOS).
+
+---
+
+If you want, I can create a **mini exercise for Task 8** where you **create a folder, add files, and use path module to read all file names safely**, so you can practice `path.join`, `path.basename`, `path.extname` together.
+
+Do you want me to create that exercise?
