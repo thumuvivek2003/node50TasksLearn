@@ -1389,3 +1389,149 @@ Error occurred: Invalid credentials
 If you want, I can create a **mini project for Task 10**, like a **user authentication simulator** that triggers login/logout events and logs them.
 
 Do you want me to create that project?
+
+
+Perfect! Let’s go through **Task 11: HTTP Module Basics** step by step. This is where Node.js really shines for creating **servers** and handling **HTTP requests**.
+
+---
+
+## ✅ Step 1: What is the `http` Module?
+
+* `http` is a **built-in Node.js module**.
+* It allows you to:
+
+  * Create a **server** that listens to requests.
+  * Handle **incoming requests** and send **responses**.
+* You can serve **HTML, JSON, or plain text**.
+
+```js
+const http = require('http');
+```
+
+---
+
+## ✅ Step 2: Create a Simple HTTP Server
+
+```js
+const http = require('http');
+
+const server = http.createServer((req, res) => {
+  res.write('Hello World');  // Send response
+  res.end();                 // End the response
+});
+
+server.listen(3000, () => {
+  console.log('Server running on http://localhost:3000');
+});
+```
+
+* `req` → Incoming request object (info like URL, headers, method).
+* `res` → Response object (used to send data back).
+* `.listen(port)` → Server starts listening on a specific port.
+
+Open `http://localhost:3000` in your browser → you will see **Hello World**.
+
+---
+
+## ✅ Step 3: Serve Different Responses Based on URL
+
+```js
+const server = http.createServer((req, res) => {
+  if (req.url === '/') {
+    res.write('Home Page');
+  } else if (req.url === '/about') {
+    res.write('About Page');
+  } else {
+    res.write('404 Not Found');
+  }
+  res.end();
+});
+
+server.listen(3000);
+```
+
+* `req.url` → Gets the **path** from the request.
+* You can serve **different content** depending on the path.
+
+---
+
+## ✅ Step 4: Serve JSON Responses
+
+```js
+const server = http.createServer((req, res) => {
+  if (req.url === '/data') {
+    const data = { name: 'Vivek', task: 'Node.js HTTP Module' };
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.write(JSON.stringify(data));
+  } else {
+    res.writeHead(404, { 'Content-Type': 'text/plain' });
+    res.write('Page Not Found');
+  }
+  res.end();
+});
+
+server.listen(3000, () => console.log('Server running on port 3000'));
+```
+
+* `res.writeHead(statusCode, headers)` → Sends **status and headers**.
+* `Content-Type: 'application/json'` → Browser understands it’s JSON.
+* `JSON.stringify(data)` → Converts JS object to JSON string.
+
+**Output (on `/data`):**
+
+```json
+{"name":"Vivek","task":"Node.js HTTP Module"}
+```
+
+---
+
+## ✅ Step 5: Practical Example
+
+**Mini API Server**
+
+```js
+const http = require('http');
+
+const users = [
+  { id: 1, name: 'Alice' },
+  { id: 2, name: 'Bob' },
+];
+
+const server = http.createServer((req, res) => {
+  if (req.url === '/users') {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.write(JSON.stringify(users));
+  } else {
+    res.writeHead(404, { 'Content-Type': 'text/plain' });
+    res.write('Route Not Found');
+  }
+  res.end();
+});
+
+server.listen(5000, () => console.log('Server running at http://localhost:5000'));
+```
+
+* Open `http://localhost:5000/users` → see JSON array of users.
+* Open `http://localhost:5000/anythingelse` → see `Route Not Found`.
+
+---
+
+## ✅ Step 6: Outcomes
+
+* Understand how **HTTP server works** in Node.js.
+* Can **serve plain text and JSON** responses.
+* Learn **routing basics** using `req.url`.
+* Prepares for **next step**: working with **Express.js**, which simplifies routing and handling HTTP requests.
+
+---
+
+💡 **Pro Tip:**
+
+* Combine **HTTP module** with **Events module** to handle **request events** asynchronously.
+* For large projects, moving to **Express.js** is recommended as it handles routing, middleware, and JSON parsing more efficiently.
+
+---
+
+If you want, I can make a **mini project example** for Task 11 where we serve **home page, about page, and JSON API** all together, so it will feel like a real server.
+
+Do you want me to create that?
