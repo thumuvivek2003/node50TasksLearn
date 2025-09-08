@@ -653,3 +653,144 @@ node globalsTest.js
 If you want, I can make a **small interactive exercise** for Task 5 where you practice **all these globals together**, so it sticks in memory.
 
 Do you want me to create that exercise?
+
+
+Perfect! Let’s go step by step for **Task 6: Modules Intro**. This is a **key concept in Node.js** because it helps you **split code into multiple files** and **reuse logic**.
+
+---
+
+## ✅ Step 1: What are Modules in Node.js?
+
+* **Modules** allow you to **divide your application into smaller, reusable pieces**.
+* Each file in Node.js is treated as a **module**.
+* Node.js uses **CommonJS module system** by default.
+
+**Key terms:**
+
+* `require` → used to **import** a module.
+* `module.exports` → used to **export** functions, objects, or variables from a module.
+
+---
+
+## ✅ Step 2: Create Your First Module
+
+1. Create a folder `nodejs-tutorial` if you haven’t already.
+2. Inside, create two files:
+
+   * `math.js` → module file
+   * `app.js` → main file
+
+**math.js:**
+
+```js
+// math.js
+function add(a, b) {
+  return a + b;
+}
+
+function subtract(a, b) {
+  return a - b;
+}
+
+// Export functions
+module.exports = {
+  add,
+  subtract
+};
+```
+
+> Here, `module.exports` allows us to **share add and subtract functions** with other files.
+
+---
+
+## ✅ Step 3: Import and Use Module in Another File
+
+**app.js:**
+
+```js
+// app.js
+const math = require('./math'); // Import math module
+
+const sum = math.add(5, 3);
+const difference = math.subtract(10, 7);
+
+console.log("Sum:", sum);           // Sum: 8
+console.log("Difference:", difference); // Difference: 3
+```
+
+* Run:
+
+```bash
+node app.js
+```
+
+* Output:
+
+```
+Sum: 8
+Difference: 3
+```
+
+✅ You just **split code into modules** and used it in another file.
+
+---
+
+## ✅ Step 4: Exporting Single Function vs Object
+
+**Option 1: Export as object** (already done above)
+
+```js
+module.exports = { add, subtract };
+```
+
+**Option 2: Export single function**
+
+```js
+// add.js
+module.exports = function(a, b) {
+  return a + b;
+}
+```
+
+**Use in app.js:**
+
+```js
+const add = require('./add');
+console.log(add(4,5)); // 9
+```
+
+---
+
+## ✅ Step 5: Core Node.js Modules
+
+* Node.js also has **built-in modules** you can import using `require`:
+
+```js
+const fs = require('fs');     // File System
+const path = require('path'); // Path utilities
+const os = require('os');     // Operating system info
+```
+
+* No need to install anything for these modules.
+
+---
+
+## ✅ Step 6: Outcomes
+
+* Understand **what modules are** and why they’re important.
+* Can **export functions, objects, and variables** using `module.exports`.
+* Can **import modules** using `require` in other files.
+* Prepared to work with **Node.js built-in and third-party modules**.
+
+---
+
+💡 **Pro Tip:**
+
+* Always keep code modular — it makes it easier to **maintain, reuse, and test**.
+* Each feature/module should ideally have its **own file**.
+
+---
+
+If you want, I can make a **mini challenge for Task 6** where you create **3 modules** (math, string, date) and use them in a single app.js file to practice exporting/importing.
+
+Do you want me to create that challenge?
