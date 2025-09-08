@@ -237,3 +237,112 @@ npm install lodash
 If you want, I can also **show a simple diagram of Node.js + npm workflow** for beginners so you can visualize how Node.js runs scripts and manages packages.
 
 Do you want me to do that?
+
+
+
+Perfect! Let’s go step by step for **Task 3: First Script**. The goal is to **write and run your first Node.js program**, so you get hands-on experience with Node.js runtime.
+
+---
+
+## ✅ Step 1: Create Your Project Folder
+
+1. Create a folder where you want to keep your Node.js projects.
+   Example:
+
+```bash
+mkdir nodejs-tutorial
+cd nodejs-tutorial
+```
+
+2. This folder will hold your scripts, modules, and dependencies.
+
+---
+
+## ✅ Step 2: Create Your First Script File
+
+1. Open your code editor (VS Code recommended).
+2. Inside the project folder, create a new file called:
+
+```
+hello.js
+```
+
+3. In `hello.js`, write this simple JavaScript code:
+
+```js
+// hello.js
+console.log("Hello, Node.js World!");
+```
+
+> **Explanation:**
+
+* `console.log()` prints text to the terminal.
+* This is similar to `alert()` in browser JavaScript, but runs in the terminal.
+
+---
+
+## ✅ Step 3: Run Your Script Using Node.js
+
+1. Open your terminal in the project folder.
+2. Run the script:
+
+```bash
+node hello.js
+```
+
+3. Output in the terminal should be:
+
+```
+Hello, Node.js World!
+```
+
+> ✅ Congratulations! You just ran your **first Node.js program**.
+
+---
+
+## ✅ Step 4: Understanding What Happened
+
+1. **Node.js runtime** executed your JavaScript code outside the browser.
+2. `console.log` displayed output directly in the terminal.
+3. This proves Node.js is working and you can now write more scripts.
+
+---
+
+## ✅ Step 5: Experiment a Little
+
+Try some variations:
+
+```js
+// hello.js
+let name = "Vivek";
+console.log("Hello, " + name + "! Welcome to Node.js");
+```
+
+* Run again:
+
+```bash
+node hello.js
+```
+
+* Output:
+
+```
+Hello, Vivek! Welcome to Node.js
+```
+
+This shows you can **use variables, strings, and logic** just like in browser JavaScript.
+
+---
+
+## ✅ Outcomes (What you achieve after this task)
+
+* Created your **first Node.js script**.
+* Learned how to **run Node.js scripts in terminal**.
+* Understand that Node.js allows JavaScript **outside the browser**.
+* Prepared for **Task 4: REPL Basics**.
+
+---
+
+If you want, I can give you a **mini challenge for Task 3** to practice more, which will help you really master running scripts and using variables in Node.js.
+
+Do you want me to give that challenge?
