@@ -1237,3 +1237,155 @@ node osInfo.js
 If you want, I can create a **mini project for Task 9**, like a **system monitor that logs CPU and memory every 5 seconds**, so you can practice using `os` module effectively.
 
 Do you want me to create that project?
+
+Perfect! Let’s dive into **Task 10: Events Module**. This is a **core part of Node.js**, because Node.js is fundamentally **event-driven**. Understanding events is crucial for writing asynchronous and modular code.
+
+---
+
+## ✅ Step 1: What is the `events` Module?
+
+* `events` is a **built-in Node.js module**.
+* It provides **EventEmitter**, which allows you to:
+
+  * Listen to events
+  * Trigger events
+* Useful for **decoupling code** — one part of the app emits an event, another handles it.
+
+```js
+const events = require('events');
+```
+
+---
+
+## ✅ Step 2: Create an EventEmitter
+
+```js
+const EventEmitter = require('events');
+const myEmitter = new EventEmitter();
+```
+
+* `myEmitter` is now an **EventEmitter instance** that can listen and emit events.
+
+---
+
+## ✅ Step 3: Listening to an Event
+
+```js
+myEmitter.on('greet', () => {
+  console.log('Hello! Event triggered.');
+});
+```
+
+* `.on(eventName, callback)` registers a **listener** for an event.
+* `'greet'` is the **custom event name**.
+
+---
+
+## ✅ Step 4: Emitting an Event
+
+```js
+myEmitter.emit('greet'); 
+```
+
+* `.emit(eventName)` **triggers the event**, calling all listeners attached to it.
+* Output: `Hello! Event triggered.`
+
+---
+
+## ✅ Step 5: Passing Data with Events
+
+```js
+myEmitter.on('greet', (name) => {
+  console.log(`Hello, ${name}! Welcome to Node.js.`);
+});
+
+myEmitter.emit('greet', 'Vivek');
+```
+
+* You can pass **arguments** when emitting events.
+* Output: `Hello, Vivek! Welcome to Node.js.`
+
+---
+
+## ✅ Step 6: One-time Events
+
+```js
+myEmitter.once('onlyOnce', () => {
+  console.log('This will run only once!');
+});
+
+myEmitter.emit('onlyOnce'); // Works
+myEmitter.emit('onlyOnce'); // Ignored
+```
+
+* `.once()` listens **only for the first emission**.
+
+---
+
+## ✅ Step 7: Removing Event Listeners
+
+```js
+const sayBye = () => console.log('Goodbye!');
+myEmitter.on('exit', sayBye);
+
+myEmitter.emit('exit'); // Goodbye!
+
+myEmitter.removeListener('exit', sayBye);
+myEmitter.emit('exit'); // Nothing happens
+```
+
+* `.removeListener()` or `.off()` removes an event listener.
+
+---
+
+## ✅ Step 8: Practical Example
+
+**File:** `eventsExample.js`
+
+```js
+const EventEmitter = require('events');
+const emitter = new EventEmitter();
+
+// Listener for user login
+emitter.on('login', (user) => {
+  console.log(`${user} logged in successfully!`);
+});
+
+// Listener for error
+emitter.on('error', (err) => {
+  console.log(`Error occurred: ${err}`);
+});
+
+// Emitting events
+emitter.emit('login', 'Vivek');
+emitter.emit('error', 'Invalid credentials');
+```
+
+**Output:**
+
+```
+Vivek logged in successfully!
+Error occurred: Invalid credentials
+```
+
+---
+
+## ✅ Step 9: Outcomes
+
+* Understand **EventEmitter** in Node.js.
+* Can create **custom events** and pass data.
+* Can **build event-driven programs**, e.g., for login systems, messaging apps, or asynchronous workflows.
+* Prepares for **Task 11: HTTP Module**, which is heavily event-driven as well.
+
+---
+
+💡 **Pro Tip:**
+
+* Combine `events` with `fs` or `http` to handle **file changes** or **incoming requests** asynchronously.
+* Event-driven architecture is the **core of scalable Node.js apps**.
+
+---
+
+If you want, I can create a **mini project for Task 10**, like a **user authentication simulator** that triggers login/logout events and logs them.
+
+Do you want me to create that project?
