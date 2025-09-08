@@ -1855,3 +1855,120 @@ Never push `node_modules` to GitHub — instead, push only `package.json` and `p
 
 👉 Do you want me to create a **mini challenge** for Task 13 (like making a project with `lodash` and `nodemon`) so you can practice `install`, `uninstall`, and `devDependencies`?
 
+
+Perfect 🚀 You’re moving well through the Node.js roadmap. Let’s go step by step for **Task 14: Nodemon Setup**.
+
+---
+
+## 🔹 What is Nodemon?
+
+* Nodemon is a **development tool** that automatically restarts your Node.js application whenever you save changes in your code.
+* Without Nodemon → You must stop (`CTRL+C`) and restart (`node app.js`) after each edit.
+* With Nodemon → Just save your file, and Nodemon will restart automatically.
+
+---
+
+## 🔹 Steps to Do This Task
+
+### **Step 1: Install Nodemon**
+
+You have two options:
+
+1. **Globally (usable in all projects):**
+
+```bash
+npm install -g nodemon
+```
+
+2. **Locally (only for current project):**
+
+```bash
+npm install --save-dev nodemon
+```
+
+👉 If you use locally, you’ll run it through `npx nodemon`.
+
+---
+
+### **Step 2: Create a Simple Server**
+
+Make a file `server.js`:
+
+```js
+const http = require("http");
+
+const server = http.createServer((req, res) => {
+  res.writeHead(200, { "Content-Type": "text/plain" });
+  res.end("Hello, Nodemon! 🚀");
+});
+
+server.listen(3000, () => {
+  console.log("Server running at http://localhost:3000/");
+});
+```
+
+Run it normally:
+
+```bash
+node server.js
+```
+
+Then open [http://localhost:3000](http://localhost:3000).
+You’ll see `"Hello, Nodemon! 🚀"`.
+
+---
+
+### **Step 3: Run with Nodemon**
+
+Instead of:
+
+```bash
+node server.js
+```
+
+Run:
+
+```bash
+nodemon server.js
+```
+
+(or `npx nodemon server.js` if installed locally)
+
+Now:
+
+* Change `"Hello, Nodemon! 🚀"` → `"Auto Restarted with Nodemon ✨"`.
+* Save the file.
+* Nodemon restarts automatically and you’ll see changes immediately in browser/terminal.
+
+---
+
+### **Step 4: Automate via `package.json`**
+
+If you installed Nodemon locally, add a **script** in `package.json`:
+
+```json
+"scripts": {
+  "start": "node server.js",
+  "dev": "nodemon server.js"
+}
+```
+
+Now run:
+
+```bash
+npm run dev
+```
+
+✔ This is the most common way developers use Nodemon.
+
+---
+
+## 🔹 Outcomes
+
+* ✅ You now have a **faster development workflow** (no manual restarts).
+* ✅ You know how to install Nodemon both **globally** and **locally**.
+* ✅ You can configure it via `package.json` for convenience.
+
+---
+
+👉 Do you want me to also show you **how to use a custom Nodemon config file (`nodemon.json`)** for advanced control, like ignoring certain files or adding environment variables?
