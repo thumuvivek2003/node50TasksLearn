@@ -2368,3 +2368,144 @@ By completing this task, you’ll:
 
 👉 Do you want me to show you a **side-by-side comparison** of how you’d do the same routes in **pure Node.js** vs **Express.js** so you can clearly see why Express is so much faster?
 
+
+Perfect ⚡ You’re now at **Task 17: Express Routing** — this is where you move beyond “Hello World” into building **REST-like APIs** using Express. Routing is the *heart* of any web application, so let’s go step by step.
+
+---
+
+# 🔹 Task 17: Express Routing
+
+## 1. **What is Routing in Express?**
+
+Routing means **defining how your server responds** when a client (like a browser or Postman) requests a specific URL with a specific HTTP method.
+
+* `GET` → Fetch data (e.g., show a user, show all products).
+* `POST` → Create new data (e.g., add a user, submit a form).
+* `PUT` → Update existing data (e.g., edit user info).
+* `DELETE` → Remove data (e.g., delete a user).
+
+---
+
+## 2. **Set Up Express App**
+
+Create `app.js`:
+
+```js
+const express = require("express");
+const app = express();
+
+// Middleware to parse JSON body
+app.use(express.json());
+
+app.listen(3000, () => {
+  console.log("Server running at http://localhost:3000");
+});
+```
+
+---
+
+## 3. **Define Routes**
+
+### 👉 GET Route
+
+```js
+app.get("/users", (req, res) => {
+  res.send("Fetching all users 🧑‍🤝‍🧑");
+});
+```
+
+### 👉 POST Route
+
+```js
+app.post("/users", (req, res) => {
+  const newUser = req.body; // get data from request body
+  res.send(`User created: ${JSON.stringify(newUser)} ✅`);
+});
+```
+
+### 👉 PUT Route
+
+```js
+app.put("/users/:id", (req, res) => {
+  const { id } = req.params; // get user id from URL
+  const updatedUser = req.body;
+  res.send(`User ${id} updated to: ${JSON.stringify(updatedUser)} ✨`);
+});
+```
+
+### 👉 DELETE Route
+
+```js
+app.delete("/users/:id", (req, res) => {
+  const { id } = req.params;
+  res.send(`User ${id} deleted 🗑️`);
+});
+```
+
+---
+
+## 4. **Test the Routes**
+
+Use **Postman** or **cURL** to test each route.
+
+* `GET http://localhost:3000/users` → Returns all users message.
+* `POST http://localhost:3000/users` with JSON body:
+
+  ```json
+  { "name": "Vivek", "age": 22 }
+  ```
+
+  → Returns “User created: {name: "Vivek", age: 22} ✅”
+* `PUT http://localhost:3000/users/1` with JSON body:
+
+  ```json
+  { "name": "Updated Vivek" }
+  ```
+
+  → Returns “User 1 updated …”
+* `DELETE http://localhost:3000/users/1` → Returns “User 1 deleted 🗑️”
+
+---
+
+## 5. **Organize Routes (Best Practice)**
+
+Instead of keeping all routes in `app.js`, create a separate file `routes/users.js`:
+
+```js
+const express = require("express");
+const router = express.Router();
+
+router.get("/", (req, res) => res.send("Fetching all users 🧑‍🤝‍🧑"));
+router.post("/", (req, res) => res.send("User created ✅"));
+router.put("/:id", (req, res) => res.send(`User ${req.params.id} updated ✨`));
+router.delete("/:id", (req, res) => res.send(`User ${req.params.id} deleted 🗑️`));
+
+module.exports = router;
+```
+
+In `app.js`:
+
+```js
+const userRoutes = require("./routes/users");
+app.use("/users", userRoutes);
+```
+
+Now your project is **modular and clean**.
+
+---
+
+# 🔹 Outcomes
+
+By the end of this task, you’ll:
+
+* ✅ Know how to define **GET, POST, PUT, DELETE** routes.
+* ✅ Be able to test APIs using Postman.
+* ✅ Understand **REST-like structure**.
+* ✅ Write **modular Express routes** for scalability.
+
+---
+
+⚡ Next, you’ll probably learn **Express Middleware (Task 18)** for authentication, validation, and request handling.
+
+👉 Do you want me to also show you **how to connect these routes with a mock database (like an in-memory array of users)** so you can practice CRUD operations more realistically?
+
