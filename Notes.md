@@ -89,3 +89,151 @@ node intro.js
 Do you want me to also give you a **beginner-friendly visual explanation (like diagrams showing event loop vs normal threads)** so this concept gets crystal clear?
 
 
+Perfect! Let’s go step by step for **Task 2: Install Node.js**. The goal is to **set up a working Node.js environment with npm**, so you can start writing and running Node.js applications.
+
+---
+
+## ✅ Step 1: Check if Node.js is Already Installed
+
+Open your terminal (Command Prompt, PowerShell, or Terminal on macOS/Linux) and run:
+
+```bash
+node -v
+```
+
+* If Node.js is installed, it will show a version like `v20.5.0`.
+* If not, it will say `command not found` (Linux/macOS) or `'node' is not recognized` (Windows).
+
+Then check npm:
+
+```bash
+npm -v
+```
+
+* npm (Node Package Manager) comes with Node.js automatically.
+* This version number confirms that npm is installed correctly.
+
+---
+
+## ✅ Step 2: Download Node.js
+
+Go to the official Node.js website: [https://nodejs.org](https://nodejs.org)
+
+You’ll see **two versions**:
+
+1. **LTS (Long-Term Support)** → Stable, recommended for beginners and production.
+2. **Current** → Latest features, may have experimental stuff.
+
+> ✅ For learning and most projects, **choose LTS**.
+
+---
+
+## ✅ Step 3: Install Node.js (Windows / macOS / Linux)
+
+### **Windows**
+
+1. Download the `.msi` installer from Node.js website (LTS version).
+2. Run the installer:
+
+   * Accept license agreement.
+   * Choose default installation path.
+   * Make sure “Add to PATH” is checked.
+3. Finish installation and verify in Command Prompt:
+
+```bash
+node -v
+npm -v
+```
+
+### **macOS**
+
+* Using Homebrew (recommended):
+
+```bash
+brew install node
+```
+
+* Or download `.pkg` installer from Node.js website and run it.
+* Verify:
+
+```bash
+node -v
+npm -v
+```
+
+### **Linux (Ubuntu/Debian)**
+
+```bash
+sudo apt update
+sudo apt install nodejs npm
+```
+
+* Verify:
+
+```bash
+node -v
+npm -v
+```
+
+> Tip: For latest Node.js versions on Linux, consider using **nvm (Node Version Manager)**.
+
+---
+
+## ✅ Step 4: Install nvm (Optional but Recommended)
+
+`nvm` lets you install multiple Node.js versions easily.
+
+### **Linux/macOS**
+
+```bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.6/install.sh | bash
+source ~/.bashrc
+nvm install --lts
+node -v
+npm -v
+```
+
+### **Windows**
+
+* Use **nvm-windows** from: [https://github.com/coreybutler/nvm-windows](https://github.com/coreybutler/nvm-windows)
+
+---
+
+## ✅ Step 5: Test Your Setup
+
+1. Create a file `test.js`:
+
+```js
+console.log("Node.js is installed and working!");
+```
+
+2. Run:
+
+```bash
+node test.js
+```
+
+* Output should be: `Node.js is installed and working!`
+
+3. Test npm by installing a package, e.g., `lodash`:
+
+```bash
+npm install lodash
+```
+
+* If folder `node_modules` is created → npm is working.
+
+---
+
+## ✅ Outcomes (What you achieve after this task)
+
+* Node.js installed and ready for running scripts.
+* npm installed to manage packages.
+* Ability to **run Node.js scripts** and **install libraries**.
+* Environment ready for **Task 3: First Script**.
+
+---
+
+If you want, I can also **show a simple diagram of Node.js + npm workflow** for beginners so you can visualize how Node.js runs scripts and manages packages.
+
+Do you want me to do that?
