@@ -1972,3 +1972,131 @@ npm run dev
 ---
 
 👉 Do you want me to also show you **how to use a custom Nodemon config file (`nodemon.json`)** for advanced control, like ignoring certain files or adding environment variables?
+
+
+Awesome 👍 You’ve reached **Task 15: Debugging** — this is one of the most important skills in Node.js development. Let’s go step by step.
+
+---
+
+# 🔹 Task 15: Debugging in Node.js
+
+## 1. **Debugging with `console.log`**
+
+The simplest way to debug is to print variables or messages to the console.
+
+Example:
+
+```js
+function add(a, b) {
+  console.log("Adding:", a, b); // debugging info
+  return a + b;
+}
+
+const result = add(5, 10);
+console.log("Result:", result);
+```
+
+* `console.log()` prints normal messages.
+* `console.error()` prints errors (in red in most terminals).
+* `console.table()` prints objects/arrays in a table format.
+
+👉 Useful for **quick checks**.
+
+---
+
+## 2. **Node.js Built-in Debugger**
+
+Node provides a built-in debugger.
+
+Run your file in **inspect mode**:
+
+```bash
+node inspect app.js
+```
+
+Inside, you can:
+
+* Type `c` → continue
+* Type `n` → next line
+* Type `s` → step into function
+* Type `repl` → evaluate variables
+
+👉 This is helpful, but a bit old-fashioned. Developers usually prefer Chrome DevTools or VS Code Debugger.
+
+---
+
+## 3. **Debugging with Chrome DevTools**
+
+Node.js can connect to **Chrome DevTools** for modern debugging.
+
+### Steps:
+
+1. Run your file with inspect flag:
+
+   ```bash
+   node --inspect app.js
+   ```
+
+   or with break on first line:
+
+   ```bash
+   node --inspect-brk app.js
+   ```
+
+2. Open Chrome and go to:
+
+   ```
+   chrome://inspect
+   ```
+
+3. Click **Open dedicated DevTools for Node**.
+
+Now you can:
+
+* Set **breakpoints** (pause code at certain lines).
+* Step through code line by line.
+* Inspect variables, objects, and call stacks in real time.
+
+---
+
+## 4. **Debugging in VS Code**
+
+If you’re using **Visual Studio Code**, it has built-in Node.js debugging:
+
+1. Open your project in VS Code.
+2. Go to **Run & Debug** (left sidebar or press `Ctrl+Shift+D`).
+3. Click **create a launch.json** → choose **Node.js**.
+4. Add config like:
+
+   ```json
+   {
+     "type": "node",
+     "request": "launch",
+     "name": "Launch Program",
+     "skipFiles": ["<node_internals>/**"],
+     "program": "${workspaceFolder}/app.js"
+   }
+   ```
+5. Place breakpoints in your code (click left of line numbers).
+6. Press **F5** → code runs and pauses at breakpoints.
+
+👉 This is the **most professional way** to debug.
+
+---
+
+# 🔹 Outcomes
+
+By completing this task, you’ll:
+
+* ✅ Use `console.log` for quick debugging.
+* ✅ Use **Node Inspector** for command-line debugging.
+* ✅ Use **Chrome DevTools** for interactive debugging.
+* ✅ (Optional) Use **VS Code Debugger** for a full professional workflow.
+
+---
+
+⚡ Tip: As you move into **larger Node.js apps (like Express)**, debugging in VS Code or Chrome DevTools becomes essential — `console.log` alone won’t be enough.
+
+---
+
+Would you like me to show you **a buggy example code** and then walk you through **debugging it step by step** using Chrome DevTools? That way you can practice hands-on.
