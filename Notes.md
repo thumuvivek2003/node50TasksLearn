@@ -488,3 +488,168 @@ Example:
 If you want, I can create a **small REPL exercise set** for you, so you can practice variables, modules, and functions interactively and master it fast.
 
 Do you want me to do that?
+
+
+
+Perfect! Let’s go step by step for **Task 5: Global Objects**. This task is important because Node.js provides **built-in global objects and functions** that you can use **anywhere without importing them**.
+
+---
+
+## ✅ Step 1: What are Global Objects?
+
+* In Node.js, **global objects** are **available everywhere** in your code.
+* Examples:
+
+  * `console` → for logging
+  * `__dirname` → directory of current file
+  * `__filename` → filename of current file
+  * `setTimeout` / `setInterval` → timing functions
+  * `global` → the global namespace object
+
+> Unlike browsers where `window` is the global object, in Node.js the global object is called `global`.
+
+---
+
+## ✅ Step 2: `console` Object
+
+* Used to **print messages** or **debug code**.
+
+```js
+// globalObjects.js
+console.log("Hello, Node.js!");
+console.error("This is an error message");
+console.warn("This is a warning");
+```
+
+* Run:
+
+```bash
+node globalObjects.js
+```
+
+* Output:
+
+```
+Hello, Node.js!
+This is an error message
+This is a warning
+```
+
+---
+
+## ✅ Step 3: `__dirname` and `__filename`
+
+* `__dirname` → gives **full path of the directory** containing the current file.
+* `__filename` → gives **full path of the file itself**.
+
+```js
+console.log("__dirname:", __dirname);
+console.log("__filename:", __filename);
+```
+
+* Example Output:
+
+```
+__dirname: /Users/vivek/nodejs-tutorial
+__filename: /Users/vivek/nodejs-tutorial/globalObjects.js
+```
+
+> Useful when working with file paths and modules.
+
+---
+
+## ✅ Step 4: Timing Functions (`setTimeout` & `setInterval`)
+
+* `setTimeout` → executes a function **once after a delay**:
+
+```js
+setTimeout(() => {
+  console.log("This runs after 2 seconds");
+}, 2000); // 2000ms = 2s
+```
+
+* `setInterval` → executes a function **repeatedly at intervals**:
+
+```js
+let count = 0;
+const interval = setInterval(() => {
+  console.log("Count:", count);
+  count++;
+  if (count > 3) clearInterval(interval); // stop after 4 times
+}, 1000); // every 1 second
+```
+
+---
+
+## ✅ Step 5: `global` Object
+
+* You can attach **variables or functions to global scope** using `global`.
+
+```js
+global.myVar = "I am global!";
+console.log(global.myVar);
+```
+
+* Avoid overusing globals in production — they can make code **hard to maintain**.
+
+---
+
+## ✅ Step 6: Other Useful Built-in Globals
+
+| Object/Function | Purpose                                                 |
+| --------------- | ------------------------------------------------------- |
+| `process`       | Provides info about current Node.js process (env, args) |
+| `Buffer`        | Handles binary data                                     |
+| `require`       | Import modules                                          |
+| `module`        | Module info (`module.exports`)                          |
+| `exports`       | Shortcut for exporting module                           |
+
+---
+
+## ✅ Step 7: Test All Together
+
+Create `globalsTest.js`:
+
+```js
+console.log("File path:", __filename);
+console.log("Directory:", __dirname);
+
+setTimeout(() => console.log("Timeout executed!"), 1000);
+
+let i = 0;
+const timer = setInterval(() => {
+  console.log("Interval:", i);
+  i++;
+  if(i > 2) clearInterval(timer);
+}, 500);
+
+global.myMessage = "Hello global!";
+console.log(global.myMessage);
+```
+
+* Run:
+
+```bash
+node globalsTest.js
+```
+
+* You’ll see all globals in action.
+
+---
+
+## ✅ Step 8: Outcomes
+
+* You understand **Node.js built-in global objects**.
+* Can use `console`, `__dirname`, `__filename` effectively.
+* Able to **run delayed and repeated code** with `setTimeout` / `setInterval`.
+* Know about `global` namespace (with caution).
+
+---
+
+💡 **Pro Tip:** Using `__dirname` and `__filename` is essential for **file handling** in Node.js projects.
+
+---
+
+If you want, I can make a **small interactive exercise** for Task 5 where you practice **all these globals together**, so it sticks in memory.
+
+Do you want me to create that exercise?
