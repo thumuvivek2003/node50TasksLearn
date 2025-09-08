@@ -2234,3 +2234,137 @@ so changes restart automatically.
 
 👉 Do you want me to also show you how to **serve JSON data** with Express (useful for APIs) as part of this task, or shall we keep that for the next one?
 
+
+Great 🙌 You’ve now reached **Task 16: Express.js Intro** — this is a huge milestone because Express is the **most popular web framework for Node.js**. It makes building servers and APIs much easier than using the raw `http` module. Let’s break it down step by step.
+
+---
+
+# 🔹 Task 16: Express.js Intro
+
+## 1. **What is Express.js?**
+
+* Express is a **minimal & flexible web framework** for Node.js.
+* It helps you:
+
+  * Build servers quickly.
+  * Handle **routing** (`/home`, `/about`, etc.).
+  * Use **middleware** (functions that process requests before sending responses).
+  * Serve **JSON APIs**, **HTML pages**, and more.
+
+👉 Think of Express as a **toolbox** that makes Node.js web development faster and cleaner.
+
+---
+
+## 2. **Install Express.js**
+
+1. First, create a new project folder:
+
+   ```bash
+   mkdir express-demo
+   cd express-demo
+   ```
+
+2. Initialize npm (creates `package.json`):
+
+   ```bash
+   npm init -y
+   ```
+
+3. Install Express:
+
+   ```bash
+   npm install express
+   ```
+
+✅ Now Express is ready in your project.
+
+---
+
+## 3. **Set Up Your First Express App**
+
+Create a file `app.js`:
+
+```js
+// Import Express
+const express = require("express");
+
+// Create an Express app
+const app = express();
+
+// Define a route
+app.get("/", (req, res) => {
+  res.send("Hello from Express 🚀");
+});
+
+// Start server
+app.listen(3000, () => {
+  console.log("Server running at http://localhost:3000");
+});
+```
+
+Run it:
+
+```bash
+node app.js
+```
+
+Open browser: [http://localhost:3000](http://localhost:3000)
+👉 You’ll see: **Hello from Express 🚀**
+
+---
+
+## 4. **Add More Routes**
+
+Update `app.js`:
+
+```js
+app.get("/about", (req, res) => {
+  res.send("About Page 📝");
+});
+
+app.get("/contact", (req, res) => {
+  res.send("Contact Page 📞");
+});
+```
+
+Now visit:
+
+* `http://localhost:3000/about`
+* `http://localhost:3000/contact`
+
+✅ Express makes routing super simple compared to Node’s `http` module.
+
+---
+
+## 5. **Use Middleware (Intro)**
+
+Middleware = functions that run **before your route handler**.
+
+Example: Add logging middleware:
+
+```js
+app.use((req, res, next) => {
+  console.log(`${req.method} ${req.url}`);
+  next(); // pass control to next middleware/route
+});
+```
+
+Now every request will be logged in the terminal.
+
+---
+
+# 🔹 Outcomes
+
+By completing this task, you’ll:
+
+* ✅ Know how to install Express.js.
+* ✅ Create a **basic Express server**.
+* ✅ Handle multiple routes easily.
+* ✅ Understand the role of **middleware**.
+
+---
+
+⚡ Next Step (Task 17) will likely dive deeper into **Express Routing**.
+
+👉 Do you want me to show you a **side-by-side comparison** of how you’d do the same routes in **pure Node.js** vs **Express.js** so you can clearly see why Express is so much faster?
+

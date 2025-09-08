@@ -5,6 +5,12 @@ const express = require("express");
 const app = express();
 
 // define a route
+
+app.use((req, res, next) => {
+    console.log(`${req.method} ${req.url}`);
+    next(); // pass control to next middleware/route
+});
+
 app.get("/", (req, res) => {
     res.send("Hello Express.js 🚀");
 });
@@ -16,6 +22,7 @@ app.get("/about", (req, res) => {
 app.get("/contact", (req, res) => {
     res.send("Contact Page");
 });
+
 
 
 // start server
