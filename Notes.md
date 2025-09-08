@@ -1535,3 +1535,138 @@ server.listen(5000, () => console.log('Server running at http://localhost:5000')
 If you want, I can make a **mini project example** for Task 11 where we serve **home page, about page, and JSON API** all together, so it will feel like a real server.
 
 Do you want me to create that?
+
+
+Awesome 🚀 Let’s go step by step for **Task 12: URL Module**.
+This task is about understanding how Node.js lets you **parse and work with URLs** for things like query strings, paths, and routing.
+
+---
+
+## ✅ Step 1: What is the `url` Module?
+
+* Node.js has a built-in module called `url`.
+* It helps to:
+
+  * **Parse** a URL (break it into parts like hostname, pathname, query, etc.)
+  * **Format** a URL back from its components.
+  * **Work with query strings** easily.
+
+Import it:
+
+```js
+const url = require('url');
+```
+
+> ⚠️ Note: In modern Node.js, you can also use the **WHATWG URL API** (`new URL()`), which is simpler and recommended. I’ll show you both.
+
+---
+
+## ✅ Step 2: Parsing a URL (Legacy API)
+
+```js
+const url = require('url');
+
+const myUrl = url.parse('http://localhost:3000/products?id=101&category=books', true);
+
+console.log(myUrl.hostname);   // localhost
+console.log(myUrl.pathname);   // /products
+console.log(myUrl.query);      // { id: '101', category: 'books' }
+```
+
+* `url.parse(urlString, true)`
+
+  * `true` → parses query into an object (`myUrl.query`).
+* Useful for **breaking down incoming request URLs**.
+
+---
+
+## ✅ Step 3: Formatting a URL
+
+```js
+const url = require('url');
+
+const formatted = url.format({
+  protocol: 'http',
+  host: 'localhost:3000',
+  pathname: '/products',
+  query: { id: 101, category: 'books' }
+});
+
+console.log(formatted);
+// Output: http://localhost:3000/products?id=101&category=books
+```
+
+* `url.format()` builds a URL string from parts.
+
+---
+
+## ✅ Step 4: Modern Way (WHATWG URL API)
+
+Instead of `url.parse()`, Node.js recommends using the **`URL` constructor**:
+
+```js
+const myUrl = new URL('http://localhost:3000/products?id=101&category=books');
+
+console.log(myUrl.hostname);  // localhost
+console.log(myUrl.pathname);  // /products
+console.log(myUrl.search);    // ?id=101&category=books
+console.log(myUrl.searchParams.get('id'));       // 101
+console.log(myUrl.searchParams.get('category')); // books
+```
+
+* `searchParams` is a **Map-like object** → easy to get values from query strings.
+
+---
+
+## ✅ Step 5: Using URL Module in a Server
+
+Let’s build a small HTTP server that uses the URL module to handle routes and query strings.
+
+```js
+const http = require('http');
+const { URL } = require('url');
+
+const server = http.createServer((req, res) => {
+  const myUrl = new URL(req.url, `http://${req.headers.host}`);
+
+  if (myUrl.pathname === '/products') {
+    const id = myUrl.searchParams.get('id');
+    const category = myUrl.searchParams.get('category');
+
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ id, category }));
+  } else {
+    res.writeHead(404, { 'Content-Type': 'text/plain' });
+    res.end('Route Not Found');
+  }
+});
+
+server.listen(4000, () => {
+  console.log('Server running at http://localhost:4000');
+});
+```
+
+* Visit:
+  `http://localhost:4000/products?id=101&category=books`
+* Response:
+
+```json
+{"id":"101","category":"books"}
+```
+
+---
+
+## ✅ Step 6: Outcomes
+
+* Learned how to **parse and format URLs**.
+* Understood difference between **legacy API (`url.parse`)** and **modern API (`new URL()`)**.
+* Built a small server that reads **query strings** and responds with JSON.
+* Prepared for **Task 13: NPM (Node Package Manager)**, where you’ll manage external libraries.
+
+---
+
+💡 **Pro Tip:** Always use the **WHATWG `URL` API** (`new URL()`) in new projects—it’s simpler and future-proof.
+
+---
+
+👉 Do you want me to create a **mini practice exercise** for Task 12 where you build a small “calculator API” using the URL query string (e.g., `/calc?x=5&y=3&op=add` → returns 8)?
