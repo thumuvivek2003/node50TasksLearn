@@ -2100,3 +2100,137 @@ By completing this task, you’ll:
 ---
 
 Would you like me to show you **a buggy example code** and then walk you through **debugging it step by step** using Chrome DevTools? That way you can practice hands-on.
+
+
+Great 👍 you’ve reached **Task 16: Express.js Intro**. Express.js is the most popular framework in Node.js, so this is an important milestone 🚀. Let’s go step by step.
+
+---
+
+# 🔹 Task 16: Express.js Intro
+
+## 1. **What is Express.js?**
+
+* A **framework** built on top of Node.js that simplifies building web servers and APIs.
+* Instead of writing raw `http.createServer()`, Express gives you:
+
+  * Simple routing (`app.get`, `app.post`, etc.)
+  * Middleware support (for logging, authentication, parsing JSON, etc.)
+  * Cleaner and faster development.
+
+👉 Think of it as Node.js + extra power & shortcuts.
+
+---
+
+## 2. **Install Express.js**
+
+First, create a new folder for your project (if not already done):
+
+```bash
+mkdir express-intro
+cd express-intro
+```
+
+Initialize npm:
+
+```bash
+npm init -y
+```
+
+Install **Express**:
+
+```bash
+npm install express
+```
+
+👉 This adds Express to your project and saves it in `package.json`.
+
+---
+
+## 3. **Hello World App with Express**
+
+Create `app.js` and add this code:
+
+```js
+// import express
+const express = require("express");
+
+// create app
+const app = express();
+
+// define a route
+app.get("/", (req, res) => {
+  res.send("Hello Express.js 🚀");
+});
+
+// start server
+app.listen(3000, () => {
+  console.log("Server running at http://localhost:3000");
+});
+```
+
+Run the app:
+
+```bash
+node app.js
+```
+
+Open [http://localhost:3000](http://localhost:3000) → You should see:
+
+```
+Hello Express.js 🚀
+```
+
+---
+
+## 4. **Understanding the Code**
+
+* `const express = require("express")` → imports Express.
+* `const app = express()` → creates an Express application.
+* `app.get("/", (req, res) => {...})` → defines a route (when user visits `/`, send response).
+* `app.listen(3000)` → starts the server on port 3000.
+
+---
+
+## 5. **Try More Routes**
+
+Add this to `app.js`:
+
+```js
+app.get("/about", (req, res) => {
+  res.send("About Page");
+});
+
+app.get("/contact", (req, res) => {
+  res.send("Contact Page");
+});
+```
+
+Now visit:
+
+* [http://localhost:3000/about](http://localhost:3000/about)
+* [http://localhost:3000/contact](http://localhost:3000/contact)
+
+---
+
+## 🔹 Outcomes
+
+By finishing this task, you’ll:
+
+* ✅ Know how to install Express.
+* ✅ Create your first Express app.
+* ✅ Understand routing basics (`/`, `/about`, etc.).
+
+---
+
+⚡ Tip: If you use **Nodemon** (Task 14), you can run:
+
+```bash
+npx nodemon app.js
+```
+
+so changes restart automatically.
+
+---
+
+👉 Do you want me to also show you how to **serve JSON data** with Express (useful for APIs) as part of this task, or shall we keep that for the next one?
+
