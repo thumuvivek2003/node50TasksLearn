@@ -3218,3 +3218,186 @@ app.listen(3000, () => console.log("Server running on port 3000"));
 ---
 
 👉 Do you also want me to show you how to keep **partials** (like `header.ejs`, `footer.ejs`) in a `partials/` subfolder and include them inside `index.ejs` and `users.ejs`?
+
+
+Perfect! Task 21 is about **REST API Basics**, which is fundamental for building backend services with Node.js and Express. Let’s break it down clearly.
+
+---
+
+# 🔹 Task 21: REST API Basics
+
+## 1. **What is a REST API?**
+
+* **REST** = Representational State Transfer.
+* It's a way for **clients (like a frontend app or Postman)** to communicate with your server.
+* A **REST API** exposes endpoints (URLs) that allow CRUD operations:
+
+  * **C** – Create → `POST`
+  * **R** – Read → `GET`
+  * **U** – Update → `PUT` / `PATCH`
+  * **D** – Delete → `DELETE`
+
+Example: `/api/users` → endpoint to manage users.
+
+---
+
+## 2. **Setup Express Project**
+
+```bash
+mkdir rest-api-demo
+cd rest-api-demo
+npm init -y
+npm install express body-parser
+```
+
+Project structure:
+
+```
+rest-api-demo/
+├── app.js
+└── data.js
+```
+
+---
+
+## 3. **Create Sample Data**
+
+📄 `data.js`
+
+```js
+// Simulating a database
+let users = [
+  { id: 1, name: "Vivek", age: 22 },
+  { id: 2, name: "Ravi", age: 25 }
+];
+
+module.exports = users;
+```
+
+---
+
+## 4. **Create CRUD REST API**
+
+📄 `app.js`
+
+```js
+const express = require("express");
+const bodyParser = require("body-parser");
+const users = require("./data");
+
+const app = express();
+const port = 3000;
+
+// Middleware
+app.use(bodyParser.json()); // To parse JSON request body
+
+// --- CRUD Routes ---
+
+// READ all users
+app.get("/api/users", (req, res) => {
+  res.json(users);
+});
+
+// READ single user
+app.get("/api/users/:id", (req, res) => {
+  const user = users.find(u => u.id === parseInt(req.params.id));
+  if (!user) return res.status(404).json({ message: "User not found" });
+  res.json(user);
+});
+
+// CREATE a new user
+app.post("/api/users", (req, res) => {
+  const { name, age } = req.body;
+  const newUser = { id: users.length + 1, name, age };
+  users.push(newUser);
+  res.status(201).json(newUser);
+});
+
+// UPDATE a user
+app.put("/api/users/:id", (req, res) => {
+  const user = users.find(u => u.id === parseInt(req.params.id));
+  if (!user) return res.status(404).json({ message: "User not found" });
+  const { name, age } = req.body;
+  user.name = name !== undefined ? name : user.name;
+  user.age = age !== undefined ? age : user.age;
+  res.json(user);
+});
+
+// DELETE a user
+app.delete("/api/users/:id", (req, res) => {
+  const index = users.findIndex(u => u.id === parseInt(req.params.id));
+  if (index === -1) return res.status(404).json({ message: "User not found" });
+  const deletedUser = users.splice(index, 1);
+  res.json(deletedUser);
+});
+
+// Start server
+app.listen(port, () => {
+  console.log(`REST API running at http://localhost:${port}`);
+});
+```
+
+---
+
+## 5. **Test Your API**
+
+You can use **Postman** or **curl**:
+
+1. **GET all users**
+
+```
+GET http://localhost:3000/api/users
+```
+
+2. **GET single user**
+
+```
+GET http://localhost:3000/api/users/1
+```
+
+3. **POST new user**
+
+```
+POST http://localhost:3000/api/users
+Body: { "name": "Sneha", "age": 21 }
+```
+
+4. **PUT update user**
+
+```
+PUT http://localhost:3000/api/users/1
+Body: { "age": 23 }
+```
+
+5. **DELETE user**
+
+```
+DELETE http://localhost:3000/api/users/2
+```
+
+---
+
+## 6. **Key Concepts**
+
+* `req.params` → To get URL parameters (`/api/users/:id`)
+* `req.body` → To get POST/PUT data
+* `res.json()` → Send JSON response
+* Status codes:
+
+  * 200 → OK
+  * 201 → Created
+  * 404 → Not found
+
+---
+
+✅ By completing this task, you now can:
+
+* Create **CRUD endpoints** in Express
+* Handle **JSON requests and responses**
+* Understand **REST API principles**
+
+---
+
+I can also make a **next-level version** where we connect this API to **MongoDB**, so data persists instead of using an in-memory array.
+
+Do you want me to do that?
