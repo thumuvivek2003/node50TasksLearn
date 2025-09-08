@@ -1096,3 +1096,144 @@ console.log(content);
 If you want, I can create a **mini exercise for Task 8** where you **create a folder, add files, and use path module to read all file names safely**, so you can practice `path.join`, `path.basename`, `path.extname` together.
 
 Do you want me to create that exercise?
+
+
+Perfect! Let’s go step by step for **Task 9: OS Module**. This module is important because it lets you **retrieve system-level information** from Node.js, which can be useful for monitoring apps, logging, or optimizing performance.
+
+---
+
+## ✅ Step 1: What is the `os` Module?
+
+* `os` is a **built-in Node.js module**.
+* It provides information about:
+
+  * Operating system
+  * CPU details
+  * Memory usage
+  * Uptime
+  * Network interfaces
+* You **don’t need to install anything** to use it.
+
+```js
+const os = require('os');
+```
+
+---
+
+## ✅ Step 2: Basic OS Info
+
+### 1. Platform and OS Type
+
+```js
+console.log("Platform:", os.platform()); // 'win32', 'linux', 'darwin'
+console.log("OS Type:", os.type());      // 'Windows_NT', 'Linux', 'Darwin'
+```
+
+### 2. CPU Information
+
+```js
+console.log("CPU Info:", os.cpus());
+console.log("Number of CPU cores:", os.cpus().length);
+```
+
+* `os.cpus()` returns an array of objects containing CPU model, speed, and times.
+
+---
+
+### 3. Memory Information
+
+```js
+console.log("Total Memory:", os.totalmem() / (1024 ** 3), "GB");
+console.log("Free Memory:", os.freemem() / (1024 ** 3), "GB");
+```
+
+* Converts bytes to GB for easier reading.
+
+---
+
+### 4. System Uptime
+
+```js
+console.log("System Uptime:", os.uptime(), "seconds");
+```
+
+* Shows how long the system has been running.
+
+---
+
+### 5. User Info
+
+```js
+console.log("User Info:", os.userInfo());
+```
+
+* Returns info about the current user: `username`, `homeDir`, `shell`.
+
+---
+
+### 6. Network Interfaces
+
+```js
+console.log("Network Interfaces:", os.networkInterfaces());
+```
+
+* Returns details about IP addresses, MAC addresses, and interfaces.
+
+---
+
+### 7. Home Directory
+
+```js
+console.log("Home Directory:", os.homedir());
+```
+
+* Useful when storing user-specific files.
+
+---
+
+## ✅ Step 3: Practical Example
+
+Create `osInfo.js`:
+
+```js
+const os = require('os');
+
+console.log("Platform:", os.platform());
+console.log("OS Type:", os.type());
+console.log("CPU Cores:", os.cpus().length);
+console.log("Total Memory:", (os.totalmem() / 1024 ** 3).toFixed(2), "GB");
+console.log("Free Memory:", (os.freemem() / 1024 ** 3).toFixed(2), "GB");
+console.log("System Uptime:", (os.uptime() / 3600).toFixed(2), "hours");
+console.log("Home Directory:", os.homedir());
+console.log("User Info:", os.userInfo());
+```
+
+* Run:
+
+```bash
+node osInfo.js
+```
+
+* Output gives a **complete snapshot of your system info**.
+
+---
+
+## ✅ Step 4: Outcomes
+
+* Able to retrieve **CPU, memory, and OS details**.
+* Can **monitor system health** in your apps.
+* Useful for **logging, performance analysis, and deployment scripts**.
+* Prepared for **Task 10: Events Module**, which builds on Node.js runtime behavior.
+
+---
+
+💡 **Pro Tip:**
+
+* Combine `os` with `fs` to **log system stats into a file periodically**.
+* This is a common pattern for **server monitoring apps**.
+
+---
+
+If you want, I can create a **mini project for Task 9**, like a **system monitor that logs CPU and memory every 5 seconds**, so you can practice using `os` module effectively.
+
+Do you want me to create that project?
