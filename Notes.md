@@ -1670,3 +1670,188 @@ server.listen(4000, () => {
 ---
 
 👉 Do you want me to create a **mini practice exercise** for Task 12 where you build a small “calculator API” using the URL query string (e.g., `/calc?x=5&y=3&op=add` → returns 8)?
+
+Perfect 🚀 Now you’re at **Task 13: NPM Basics**. This is a big step because **npm (Node Package Manager)** is what makes Node.js powerful — it lets you use thousands of ready-made packages instead of reinventing the wheel.
+
+Let’s go step by step 👇
+
+---
+
+## ✅ Step 1: What is `npm`?
+
+* `npm` comes installed with Node.js.
+* It is used to:
+
+  * **Initialize projects** (`npm init`)
+  * **Install packages** (like `express`, `mongoose`, etc.)
+  * **Uninstall packages**
+  * **Manage dependencies** in `package.json`
+
+Check version:
+
+```bash
+npm -v
+```
+
+---
+
+## ✅ Step 2: Initialize a Project
+
+Go to your project folder (e.g., `nodejs-tutorial`):
+
+```bash
+mkdir npm-demo
+cd npm-demo
+npm init
+```
+
+You will be asked several questions:
+
+* `package name:` (default is folder name)
+* `version:` (default 1.0.0)
+* `description:` (write something like “My first npm project”)
+* `entry point:` (default `index.js`)
+* `author:` (your name)
+
+When done, it creates a **`package.json`** file.
+
+👉 Shortcut (auto fill all defaults):
+
+```bash
+npm init -y
+```
+
+---
+
+## ✅ Step 3: Install a Package
+
+Example: Install **lodash** (a utility library).
+
+```bash
+npm install lodash
+```
+
+* This creates a **`node_modules`** folder.
+* Updates `package.json` → adds `"lodash"` under `"dependencies"`.
+* Creates `package-lock.json` (records exact versions).
+
+Now you can use it in your code:
+
+```js
+const _ = require('lodash');
+
+console.log(_.capitalize('hello world')); 
+// Output: 'Hello world'
+```
+
+---
+
+## ✅ Step 4: Uninstall a Package
+
+If you no longer need it:
+
+```bash
+npm uninstall lodash
+```
+
+* Removes it from `node_modules`.
+* Updates `package.json` (dependency removed).
+
+---
+
+## ✅ Step 5: Install as Dev Dependency
+
+Some packages are needed only for development (like testing tools).
+
+```bash
+npm install nodemon --save-dev
+```
+
+* Adds it under `"devDependencies"` in `package.json`.
+* These are not needed in production.
+
+---
+
+## ✅ Step 6: Global Packages
+
+Some tools you want available **anywhere**, not just in a project.
+
+```bash
+npm install -g nodemon
+```
+
+* Installed globally → can run `nodemon` in terminal from any project.
+
+Check global installs:
+
+```bash
+npm list -g --depth=0
+```
+
+---
+
+## ✅ Step 7: Remove `node_modules` and Reinstall
+
+Sometimes you may delete `node_modules` (it’s huge) and reinstall later with:
+
+```bash
+npm install
+```
+
+This will read `package.json` and reinstall everything.
+
+---
+
+## ✅ Step 8: Practical Example
+
+1. Initialize a project:
+
+   ```bash
+   npm init -y
+   ```
+2. Install Express:
+
+   ```bash
+   npm install express
+   ```
+3. Create `index.js`:
+
+   ```js
+   const express = require('express');
+   const app = express();
+
+   app.get('/', (req, res) => {
+     res.send('Hello from Express!');
+   });
+
+   app.listen(3000, () => console.log('Server running on http://localhost:3000'));
+   ```
+4. Run it:
+
+   ```bash
+   node index.js
+   ```
+
+   Open browser → **Hello from Express!**
+
+---
+
+## ✅ Step 9: Outcomes
+
+* You know how to:
+
+  * Initialize a project with `npm init`.
+  * Install & uninstall dependencies.
+  * Use dev dependencies and global installs.
+  * Manage dependencies with `package.json`.
+* Ready for **Task 14: Nodemon & package.json scripts**, where you’ll automate project runs.
+
+---
+
+💡 **Pro Tip:**
+Never push `node_modules` to GitHub — instead, push only `package.json` and `package-lock.json`. Others can run `npm install` to get dependencies.
+
+---
+
+👉 Do you want me to create a **mini challenge** for Task 13 (like making a project with `lodash` and `nodemon`) so you can practice `install`, `uninstall`, and `devDependencies`?
+
