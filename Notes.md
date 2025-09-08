@@ -2775,3 +2775,164 @@ Morgan = request logger middleware for Express.
 ---
 
 Do you want me to also show you **how to make Morgan write logs into a file** (useful for production apps)?
+
+Perfect 🙌 You’ve now reached **Task 19: Serving Static Files in Express**.
+This is super important if you want to build **real websites**, because static files (images, CSS, JavaScript) are what browsers need to render a page nicely.
+
+---
+
+# 🔹 Task 19: Serving Static Files in Express
+
+## 1. **What Are Static Files?**
+
+Static files = resources that don’t change on the server side.
+Examples:
+
+* `index.html` → Webpage structure.
+* `style.css` → Styles for the page.
+* `script.js` → Client-side JS code.
+* Images (logo.png, banner.jpg).
+
+👉 Without serving static files, you can’t build a proper frontend with Express.
+
+---
+
+## 2. **Setup Project**
+
+1. Create a folder:
+
+   ```bash
+   mkdir static-demo
+   cd static-demo
+   npm init -y
+   npm install express
+   ```
+
+2. Inside, make this structure:
+
+   ```
+   static-demo/
+   ├── public/
+   │   ├── index.html
+   │   ├── style.css
+   │   ├── script.js
+   │   └── logo.png
+   └── app.js
+   ```
+
+---
+
+## 3. **Configure Express to Serve Static Files**
+
+In `app.js`:
+
+```js
+const express = require("express");
+const app = express();
+const port = 3000;
+
+// Serve static files from "public" folder
+app.use(express.static("public"));
+
+app.listen(port, () => {
+  console.log(`Server running at http://localhost:${port}`);
+});
+```
+
+👉 Now everything inside `public/` is directly accessible via URL.
+
+---
+
+## 4. **Create Example Files**
+
+📄 `public/index.html`
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Static Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Hello from Express Static Files 🚀</h1>
+  <img src="logo.png" alt="Logo" width="150">
+  <script src="script.js"></script>
+</body>
+</html>
+```
+
+📄 `public/style.css`
+
+```css
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  text-align: center;
+  color: #333;
+}
+h1 {
+  color: green;
+}
+```
+
+📄 `public/script.js`
+
+```js
+console.log("Client-side JS loaded ✅");
+```
+
+📄 `public/logo.png`
+(Place any image here, maybe a sample logo).
+
+---
+
+## 5. **Run the Server**
+
+```bash
+node app.js
+```
+
+Open: [http://localhost:3000](http://localhost:3000)
+
+✅ You’ll see your HTML page with CSS styles, JS running in browser, and image displayed.
+
+---
+
+## 6. **Serve Files from a Custom Path**
+
+If you don’t want to expose the folder name (`public`), use a virtual path:
+
+```js
+app.use("/static", express.static("public"));
+```
+
+Now visit:
+
+* `http://localhost:3000/static/index.html`
+* `http://localhost:3000/static/style.css`
+
+---
+
+## 7. **Best Practices**
+
+* Keep **frontend assets** in a `public/` folder.
+* Use `express.static` for production-ready serving.
+* For advanced apps → Use template engines (EJS, Pug) or frontend frameworks (React, Angular).
+
+---
+
+# 🔹 Outcomes
+
+By completing this task, you now:
+
+* ✅ Know how to serve **HTML, CSS, JS, and images** with Express.
+* ✅ Understand the role of the `express.static()` middleware.
+* ✅ Can build a **simple frontend website** using Express.
+* ✅ Are ready to move toward **dynamic content rendering** (templates/APIs).
+
+---
+
+⚡ Next (Task 20) will likely be about **Template Engines** (like EJS, Pug, or Handlebars) to render dynamic pages.
+
+👉 Do you want me to extend this example by adding **EJS templating** so you can render variables dynamically instead of plain HTML?
