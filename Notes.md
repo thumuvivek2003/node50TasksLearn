@@ -4020,7 +4020,7 @@ Let’s break it down step by step 👇
 
 ---
 
-# 🔹 1. What is MongoDB?
+## 🔹 1. What is MongoDB?
 
 * **MongoDB** is a **NoSQL database** → stores data in **documents** (JSON-like), not tables like SQL.
 * Each record is called a **document**, stored inside a **collection** (similar to a table).
@@ -4037,7 +4037,7 @@ Example Document:
 
 ---
 
-# 🔹 2. Install MongoDB
+## 🔹 2. Install MongoDB
 
 ### Option A: Install Locally
 
@@ -4063,7 +4063,7 @@ mongodb+srv://<username>:<password>@cluster0.mongodb.net/test
 
 ---
 
-# 🔹 3. Install MongoDB Driver in Node.js
+## 🔹 3. Install MongoDB Driver in Node.js
 
 Inside your project:
 
@@ -4073,7 +4073,7 @@ npm install mongodb
 
 ---
 
-# 🔹 4. Connect to MongoDB (Basic Example)
+## 🔹 4. Connect to MongoDB (Basic Example)
 
 ```js
 // dbConnect.js
@@ -4115,7 +4115,7 @@ run();
 
 ---
 
-# 🔹 5. Steps Happening Here
+## 🔹 5. Steps Happening Here
 
 1. Import `MongoClient`.
 2. Connect to MongoDB (`client.connect()`).
@@ -4126,7 +4126,7 @@ run();
 
 ---
 
-# 🔹 6. Quick CRUD Operations
+## 🔹 6. Quick CRUD Operations
 
 ```js
 // Insert Many
@@ -4145,7 +4145,7 @@ await users.deleteOne({ name: "Bob" });
 
 ---
 
-# 🔹 7. Verify Data
+## 🔹 7. Verify Data
 
 If you installed MongoDB locally → open **Mongo Shell**:
 
