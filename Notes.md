@@ -3537,3 +3537,153 @@ After this task, your app will **gracefully handle errors**, provide proper HTTP
 If you want, I can show a **full example combining Request Validation + Error Handling**, which is exactly how professional APIs are built.
 
 Do you want me to do that?
+
+
+Great 👍 You’ve reached **Task 24: Postman/Thunder Client**.
+This is a very practical task because now you’ll **test the APIs you built** instead of just running them in the browser.
+
+---
+
+# 🔹 Task 24: Testing APIs with Postman / Thunder Client
+
+## 1. **What are Postman & Thunder Client?**
+
+* **Postman** → A desktop app (Windows/Mac/Linux) for testing APIs.
+* **Thunder Client** → A lightweight VS Code extension for API testing.
+  👉 Both allow you to **send requests (GET, POST, PUT, DELETE, etc.) and inspect responses**.
+
+---
+
+## 2. **Install the Tools**
+
+### Option 1: Postman
+
+1. Download from [https://www.postman.com/downloads/](https://www.postman.com/downloads/)
+2. Install and open the app.
+
+### Option 2: Thunder Client (if you use VS Code)
+
+1. Open VS Code → Extensions (`Ctrl+Shift+X`)
+2. Search **Thunder Client**
+3. Install → You’ll see a small lightning icon ⚡ on the sidebar.
+
+---
+
+## 3. **Setup a Test API**
+
+If you don’t already have one, create a simple Express API:
+
+📄 `app.js`
+
+```js
+const express = require("express");
+const app = express();
+app.use(express.json());
+
+let users = [
+  { id: 1, name: "Alice", age: 25 },
+  { id: 2, name: "Bob", age: 30 },
+];
+
+// GET all users
+app.get("/api/users", (req, res) => {
+  res.json(users);
+});
+
+// POST new user
+app.post("/api/users", (req, res) => {
+  const { name, age } = req.body;
+  const newUser = { id: users.length + 1, name, age };
+  users.push(newUser);
+  res.status(201).json(newUser);
+});
+
+// DELETE a user
+app.delete("/api/users/:id", (req, res) => {
+  const id = parseInt(req.params.id);
+  users = users.filter((u) => u.id !== id);
+  res.json({ message: "User deleted" });
+});
+
+app.listen(3000, () => console.log("Server running on http://localhost:3000"));
+```
+
+Run it:
+
+```bash
+node app.js
+```
+
+---
+
+## 4. **Test with Postman**
+
+1. Open Postman
+2. Create a new request
+
+### Example 1: GET users
+
+* Method: `GET`
+* URL: `http://localhost:3000/api/users`
+* Click **Send** → You’ll see JSON list of users.
+
+### Example 2: POST new user
+
+* Method: `POST`
+* URL: `http://localhost:3000/api/users`
+* Go to **Body → raw → JSON**
+* Enter:
+
+  ```json
+  {
+    "name": "Charlie",
+    "age": 28
+  }
+  ```
+* Click **Send** → You’ll see the created user returned.
+
+### Example 3: DELETE a user
+
+* Method: `DELETE`
+* URL: `http://localhost:3000/api/users/1`
+* Click **Send** → `{"message": "User deleted"}`
+
+---
+
+## 5. **Test with Thunder Client (VS Code)**
+
+1. Click ⚡ **Thunder Client** on the sidebar
+2. Create a new request
+3. Same steps as Postman: choose **method + URL + body**
+4. Results show up inside VS Code (no separate app needed).
+
+---
+
+## 6. **Advanced Features**
+
+* Save requests into **Collections** for re-use
+* Add **Environment Variables** (e.g., `{{baseURL}}/api/users`)
+* Test with **Authorization** (JWT tokens, API keys)
+* Write **Pre-request scripts & Tests** in Postman for automation
+
+---
+
+## 7. **Why This is Important?**
+
+* Browsers can only test **GET** easily
+* APIs often use **POST, PUT, DELETE** → need a tool like Postman/Thunder
+* You can **simulate real clients** without building a frontend yet
+* Debugging is much easier before connecting frontend
+
+---
+
+✅ **Outcome:**
+Now you know how to:
+
+* Install and use Postman or Thunder Client
+* Send **GET, POST, DELETE requests** to test your APIs
+* Debug responses before writing frontend code
+
+---
+
+👉 Do you want me to also show you how to **save a Postman Collection** so you can reuse all your API tests later (like a mini API documentation)?
