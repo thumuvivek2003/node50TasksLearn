@@ -4321,3 +4321,179 @@ Do you want me to do that?
 
 
 
+Perfect! Task 29 is about **CRUD operations with MongoDB** using Node.js and Mongoose. Since you already learned Mongoose in Task 28, we can now create a **full backend API** that can **Create, Read, Update, and Delete** records.
+
+Let’s go **step by step**.
+
+---
+
+# 🔹 1. Setup Project
+
+```bash
+mkdir node-crud-api
+cd node-crud-api
+npm init -y
+npm install express mongoose body-parser
+```
+
+---
+
+# 🔹 2. Project Structure
+
+```
+node-crud-api/
+├── models/
+│   └── User.js
+├── routes/
+│   └── userRoutes.js
+├── app.js
+```
+
+---
+
+# 🔹 3. Define Mongoose Model
+
+```js
+// models/User.js
+const mongoose = require('mongoose');
+
+const userSchema = new mongoose.Schema({
+    name: { type: String, required: true },
+    age: { type: Number, required: true },
+    email: { type: String, required: true, unique: true },
+}, { timestamps: true });
+
+module.exports = mongoose.model('User', userSchema);
+```
+
+---
+
+# 🔹 4. Create Express Server
+
+```js
+// app.js
+const express = require('express');
+const mongoose = require('mongoose');
+const bodyParser = require('body-parser');
+const userRoutes = require('./routes/userRoutes');
+
+const app = express();
+
+// Middleware
+app.use(bodyParser.json());
+
+// Routes
+app.use('/api/users', userRoutes);
+
+// Connect MongoDB
+mongoose.connect('mongodb://127.0.0.1:27017/myDatabase', {
+    useNewUrlParser: true,
+    useUnifiedTopology: true,
+})
+.then(() => console.log("✅ Connected to MongoDB"))
+.catch(err => console.error("❌ Connection error:", err));
+
+// Start server
+app.listen(3000, () => console.log("Server running on port 3000"));
+```
+
+---
+
+# 🔹 5. Define CRUD Routes
+
+```js
+// routes/userRoutes.js
+const express = require('express');
+const router = express.Router();
+const User = require('../models/User');
+
+// CREATE a new user
+router.post('/', async (req, res) => {
+    try {
+        const user = await User.create(req.body);
+        res.status(201).json(user);
+    } catch (err) {
+        res.status(400).json({ error: err.message });
+    }
+});
+
+// READ all users
+router.get('/', async (req, res) => {
+    try {
+        const users = await User.find();
+        res.json(users);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// READ single user by ID
+router.get('/:id', async (req, res) => {
+    try {
+        const user = await User.findById(req.params.id);
+        if (!user) return res.status(404).json({ message: "User not found" });
+        res.json(user);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// UPDATE user by ID
+router.put('/:id', async (req, res) => {
+    try {
+        const updatedUser = await User.findByIdAndUpdate(
+            req.params.id,
+            req.body,
+            { new: true } // return updated doc
+        );
+        if (!updatedUser) return res.status(404).json({ message: "User not found" });
+        res.json(updatedUser);
+    } catch (err) {
+        res.status(400).json({ error: err.message });
+    }
+});
+
+// DELETE user by ID
+router.delete('/:id', async (req, res) => {
+    try {
+        const deletedUser = await User.findByIdAndDelete(req.params.id);
+        if (!deletedUser) return res.status(404).json({ message: "User not found" });
+        res.json({ message: "User deleted successfully" });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+module.exports = router;
+```
+
+---
+
+# 🔹 6. Test Your API
+
+Use **Postman** or **Thunder Client**:
+
+| Method | URL                                   | Body (JSON)                                                    | Description    |
+| ------ | ------------------------------------- | -------------------------------------------------------------- | -------------- |
+| POST   | `http://localhost:3000/api/users`     | `{ "name": "Alice", "age": 25, "email": "alice@example.com" }` | Create user    |
+| GET    | `http://localhost:3000/api/users`     | -                                                              | Get all users  |
+| GET    | `http://localhost:3000/api/users/:id` | -                                                              | Get user by ID |
+| PUT    | `http://localhost:3000/api/users/:id` | `{ "age": 26 }`                                                | Update user    |
+| DELETE | `http://localhost:3000/api/users/:id` | -                                                              | Delete user    |
+
+---
+
+# 🔹 7. Outcome
+
+By the end of this task you can:
+
+* Build **CRUD APIs** using Node.js & MongoDB
+* Test APIs with **Postman**
+* Handle **errors** properly
+* Understand **REST API patterns**
+
+---
+
+If you want, I can also make a **visual flow diagram** of the CRUD operations, showing **how requests travel from client → server → database → response**, which makes it very easy to remember.
+
+Do you want me to do that?
