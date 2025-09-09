@@ -4694,3 +4694,115 @@ app.use('/api/auth', authRoutes);
 If you want, I can **combine Task 29 (CRUD)** and **Task 30 (Auth)** into **one full secure REST API project**, so you can see how CRUD + Auth work together in a real backend app.
 
 Do you want me to do that?
+
+# Task 32 – Environment Variables
+Sure! Let's break **Task 32 – Environment Variables** step by step and explain clearly how to do it in Node.js.
+
+---
+
+## **1. What are Environment Variables?**
+
+Environment variables are values stored outside your code that can be accessed by your application at runtime.
+They are used to store **sensitive information** (like API keys, database URLs, passwords) or configuration settings (like ports) without hardcoding them in your code.
+
+---
+
+## **2. Why use them?**
+
+* Keep secrets safe (like JWT secret, DB password).
+* Easily switch between environments (development, testing, production).
+* Avoid hardcoding sensitive info into your codebase.
+
+---
+
+## **3. Using `dotenv` in Node.js**
+
+`dotenv` is a popular Node.js package that loads environment variables from a `.env` file into `process.env`.
+
+---
+
+### **Step 1: Install `dotenv`**
+
+```bash
+npm install dotenv
+```
+
+---
+
+### **Step 2: Create a `.env` file**
+
+At the root of your project, create a file called `.env`:
+
+```
+PORT=5000
+DB_URL=mongodb://localhost:27017/mydb
+JWT_SECRET=myverysecretkey
+```
+
+⚠️ **Important:** Never push `.env` to GitHub. Add it to `.gitignore`.
+
+---
+
+### **Step 3: Configure `dotenv` in your app**
+
+At the **very top** of your `index.js` or `app.js`:
+
+```js
+require('dotenv').config();
+```
+
+---
+
+### **Step 4: Use environment variables in code**
+
+```js
+const express = require('express');
+const mongoose = require('mongoose');
+
+const app = express();
+
+// Access variables from process.env
+const PORT = process.env.PORT || 3000;
+const DB_URL = process.env.DB_URL;
+
+// Connect to MongoDB
+mongoose.connect(DB_URL, { useNewUrlParser: true, useUnifiedTopology: true })
+    .then(() => console.log("Database connected"))
+    .catch(err => console.error("Database connection error:", err));
+
+app.get('/', (req, res) => {
+    res.send("Hello, Environment Variables!");
+});
+
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
+```
+
+---
+
+### **5. Best Practices**
+
+1. **Do not hardcode secrets** – always use `process.env`.
+2. **Use `.env.example`** – to show which variables are required. Example:
+
+```
+PORT=
+DB_URL=
+JWT_SECRET=
+```
+
+3. **Keep `.env` out of version control** using `.gitignore`.
+
+---
+
+✅ **Result:**
+
+* Your server can now read sensitive information safely from `.env`.
+* Switching environments is easy – just change the `.env` file values.
+
+---
+
+If you want, I can make a **mini project example** showing Node.js + MongoDB + JWT authentication **fully using `.env`** to make it clear how environment variables are used in real apps.
+
+Do you want me to do that?
