@@ -4497,3 +4497,200 @@ By the end of this task you can:
 If you want, I can also make a **visual flow diagram** of the CRUD operations, showing **how requests travel from client → server → database → response**, which makes it very easy to remember.
 
 Do you want me to do that?
+
+
+# User Authentication
+
+Perfect! Task 30 is about **User Authentication** using **JWT (JSON Web Tokens)**. Since you already know **CRUD with MongoDB**, now we’ll secure your APIs with login/signup functionality. I’ll explain **step by step**.
+
+---
+
+## 🔹 1. Install Required Packages
+
+```bash
+npm install bcryptjs jsonwebtoken
+```
+
+* `bcryptjs` → For hashing passwords.
+* `jsonwebtoken` → For creating and verifying JWT tokens.
+
+---
+
+## 🔹 2. Update Mongoose User Model
+
+```js
+// models/User.js
+const mongoose = require('mongoose');
+const bcrypt = require('bcryptjs');
+
+const userSchema = new mongoose.Schema({
+    name: { type: String, required: true },
+    email: { type: String, required: true, unique: true },
+    password: { type: String, required: true },
+}, { timestamps: true });
+
+// Hash password before saving
+userSchema.pre('save', async function (next) {
+    if (!this.isModified('password')) return next();
+    this.password = await bcrypt.hash(this.password, 10);
+    next();
+});
+
+// Method to compare password
+userSchema.methods.comparePassword = async function (password) {
+    return await bcrypt.compare(password, this.password);
+}
+
+module.exports = mongoose.model('User', userSchema);
+```
+
+✅ What’s happening here:
+
+* Passwords are **hashed** before saving.
+* `comparePassword` method will be used for login.
+
+---
+
+## 🔹 3. Create Auth Routes
+
+```js
+// routes/authRoutes.js
+const express = require('express');
+const router = express.Router();
+const User = require('../models/User');
+const jwt = require('jsonwebtoken');
+
+const JWT_SECRET = 'your_secret_key'; // replace with env variable in production
+
+// SIGNUP
+router.post('/signup', async (req, res) => {
+    try {
+        const { name, email, password } = req.body;
+
+        const existingUser = await User.findOne({ email });
+        if (existingUser) return res.status(400).json({ message: "Email already exists" });
+
+        const user = new User({ name, email, password });
+        await user.save();
+
+        const token = jwt.sign({ id: user._id }, JWT_SECRET, { expiresIn: '1d' });
+
+        res.status(201).json({ token, user: { id: user._id, name: user.name, email: user.email } });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// LOGIN
+router.post('/login', async (req, res) => {
+    try {
+        const { email, password } = req.body;
+
+        const user = await User.findOne({ email });
+        if (!user) return res.status(400).json({ message: "Invalid credentials" });
+
+        const isMatch = await user.comparePassword(password);
+        if (!isMatch) return res.status(400).json({ message: "Invalid credentials" });
+
+        const token = jwt.sign({ id: user._id }, JWT_SECRET, { expiresIn: '1d' });
+
+        res.json({ token, user: { id: user._id, name: user.name, email: user.email } });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+module.exports = router;
+```
+
+✅ What’s happening here:
+
+* **Signup:** Checks if email exists, creates user, returns JWT token.
+* **Login:** Verifies email & password, returns JWT token.
+
+---
+
+## 🔹 4. Middleware to Protect Routes
+
+```js
+// middleware/auth.js
+const jwt = require('jsonwebtoken');
+const JWT_SECRET = 'your_secret_key';
+
+const authMiddleware = (req, res, next) => {
+    const token = req.headers.authorization?.split(' ')[1]; // Bearer token
+    if (!token) return res.status(401).json({ message: "No token provided" });
+
+    try {
+        const decoded = jwt.verify(token, JWT_SECRET);
+        req.user = decoded;
+        next();
+    } catch (err) {
+        res.status(401).json({ message: "Invalid token" });
+    }
+};
+
+module.exports = authMiddleware;
+```
+
+---
+
+## 🔹 5. Protect Your Routes
+
+```js
+// routes/userRoutes.js
+const express = require('express');
+const router = express.Router();
+const User = require('../models/User');
+const authMiddleware = require('../middleware/auth');
+
+// Example of protected route
+router.get('/profile', authMiddleware, async (req, res) => {
+    try {
+        const user = await User.findById(req.user.id).select('-password');
+        res.json(user);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+module.exports = router;
+```
+
+✅ Only logged-in users with a valid JWT can access `/profile`.
+
+---
+
+## 🔹 6. Update `app.js` to Use Auth Routes
+
+```js
+const authRoutes = require('./routes/authRoutes');
+
+app.use('/api/auth', authRoutes);
+```
+
+---
+
+## 🔹 7. Test With Postman
+
+| Method | URL                  | Body                                                                   | Description                   |
+| ------ | -------------------- | ---------------------------------------------------------------------- | ----------------------------- |
+| POST   | `/api/auth/signup`   | `{ "name": "Alice", "email": "alice@mail.com", "password": "123456" }` | Signup user                   |
+| POST   | `/api/auth/login`    | `{ "email": "alice@mail.com", "password": "123456" }`                  | Login user                    |
+| GET    | `/api/users/profile` | Header: `Authorization: Bearer <token>`                                | Get profile (protected route) |
+
+---
+
+## 🔹 8. Key Points
+
+1. Never store plain passwords – **always hash**.
+2. JWT allows stateless authentication (no session needed).
+3. Protect sensitive routes using middleware.
+4. In production, store `JWT_SECRET` in **environment variables**.
+5. Tokens can be set to expire (`expiresIn`) for security.
+
+---
+
+If you want, I can **combine Task 29 (CRUD)** and **Task 30 (Auth)** into **one full secure REST API project**, so you can see how CRUD + Auth work together in a real backend app.
+
+Do you want me to do that?
