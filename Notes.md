@@ -3853,3 +3853,155 @@ getUser(-5);  // ❌ Error
 ---
 
 ⚡ Do you want me to also explain the **Event Loop** (the engine behind async in Node.js), with a simple diagram and example? That will make this topic crystal clear.
+
+Perfect 🚀 You’re progressing well with Node.js!
+Your **Task 26** is about **Axios/Fetch** → making HTTP requests to external APIs. This skill is important because your app often needs to **consume external services** (like weather, payments, or GitHub APIs). Let’s go step by step:
+
+---
+
+## 🔹 1. What are Axios & Fetch?
+
+* **Axios** → A popular third-party library (works in Node.js & browsers) for making HTTP requests.
+* **Fetch API** → A built-in method (in browsers; in Node.js you need `node-fetch` or `undici`).
+
+👉 Both are used to **call external APIs** (GET/POST/PUT/DELETE etc.).
+
+---
+
+## 🔹 2. Install Axios (if using Axios)
+
+```bash
+npm install axios
+```
+
+For **Fetch in Node.js (v18+)** → no install needed (built-in). For older versions, install:
+
+```bash
+npm install node-fetch
+```
+
+---
+
+## 🔹 3. Using **Axios** Example
+
+```js
+const axios = require("axios");
+
+async function getUser() {
+  try {
+    const response = await axios.get("https://jsonplaceholder.typicode.com/users/1");
+    console.log("User Data:", response.data);
+  } catch (error) {
+    console.error("Error fetching user:", error.message);
+  }
+}
+
+getUser();
+```
+
+### ✅ What happens here?
+
+* `axios.get(url)` → Sends a GET request.
+* `response.data` → Contains the JSON response.
+* Wrapped in **try/catch** → Handles errors gracefully.
+
+---
+
+## 🔹 4. Using **Fetch** Example
+
+```js
+// In Node.js v18+ (fetch is built-in)
+async function getUser() {
+  try {
+    const response = await fetch("https://jsonplaceholder.typicode.com/users/1");
+    const data = await response.json();  // convert response to JSON
+    console.log("User Data:", data);
+  } catch (error) {
+    console.error("Error fetching user:", error.message);
+  }
+}
+
+getUser();
+```
+
+---
+
+## 🔹 5. POST Request with Axios
+
+```js
+const axios = require("axios");
+
+async function createPost() {
+  try {
+    const response = await axios.post(
+      "https://jsonplaceholder.typicode.com/posts",
+      {
+        title: "My First Post",
+        body: "Learning Axios in Node.js",
+        userId: 1
+      }
+    );
+    console.log("Post Created:", response.data);
+  } catch (error) {
+    console.error("Error creating post:", error.message);
+  }
+}
+
+createPost();
+```
+
+---
+
+## 🔹 6. POST Request with Fetch
+
+```js
+async function createPost() {
+  try {
+    const response = await fetch("https://jsonplaceholder.typicode.com/posts", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        title: "My First Post",
+        body: "Learning Fetch in Node.js",
+        userId: 1
+      }),
+    });
+
+    const data = await response.json();
+    console.log("Post Created:", data);
+  } catch (error) {
+    console.error("Error creating post:", error.message);
+  }
+}
+
+createPost();
+```
+
+---
+
+## 🔹 7. When to use Axios vs Fetch?
+
+| Feature                | Axios ✅                        | Fetch ✅                      |
+| ---------------------- | ------------------------------ | ---------------------------- |
+| Built-in in Node.js    | ❌ (need install)               | ✅ (Node 18+)                 |
+| Automatic JSON parsing | ✅                              | ❌ (need `res.json()`)        |
+| Error handling         | Better (rejects for 4xx & 5xx) | Manual (must check `res.ok`) |
+| Interceptors           | ✅ (good for auth/logging)      | ❌                            |
+| Simplicity             | Easy                           | Minimal setup                |
+
+👉 **Axios** is preferred in Node.js projects (cleaner, powerful).
+
+---
+
+## 🔹 8. Your Task Practice ✅
+
+1. Make a **GET request** to `jsonplaceholder.typicode.com/users`.
+2. Make a **POST request** to `jsonplaceholder.typicode.com/posts`.
+3. Try both **Axios** and **Fetch**.
+4. Print response JSON in console.
+
+---
+
+Do you want me to also show you **how to use Axios inside an Express route** (so your API can fetch from another API and return it to your client)? That’s a super common real-world use case 👨‍💻.
