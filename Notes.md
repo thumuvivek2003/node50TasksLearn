@@ -4174,5 +4174,150 @@ run the mongod
 mongosh
 and than db.users.find()
 
+# Mongoose
+Perfect! Task 28 is about **Mongoose**, which is the next step after connecting to MongoDB. Using Mongoose makes working with MongoDB much easier because it allows you to interact with the database using **JavaScript objects** instead of writing raw queries.
+
+---
+
+## 🔹 1. What is Mongoose?
+
+* **Mongoose** is an **ODM (Object Data Modeling)** library for Node.js.
+* It allows you to:
+
+  * Define **schemas** (structure of documents)
+  * Create **models** (classes for collections)
+  * Validate and interact with MongoDB **like working with objects**
+
+---
+
+## 🔹 2. Install Mongoose
+
+```bash
+npm install mongoose
+```
+
+---
+
+## 🔹 3. Connect to MongoDB using Mongoose
+
+```js
+// db.js
+const mongoose = require('mongoose');
+
+const uri = "mongodb://127.0.0.1:27017/myDatabase"; // local
+// const uri = "mongodb+srv://<username>:<password>@cluster0.mongodb.net/myDatabase"; // Atlas
+
+mongoose.connect(uri, { 
+    useNewUrlParser: true, 
+    useUnifiedTopology: true 
+})
+.then(() => console.log("✅ Connected to MongoDB via Mongoose"))
+.catch(err => console.error("❌ Connection error:", err));
+```
+
+---
+
+## 🔹 4. Define a Schema
+
+A **schema** defines the **structure** of your documents.
+
+```js
+// models/User.js
+const mongoose = require('mongoose');
+
+const userSchema = new mongoose.Schema({
+    name: { type: String, required: true },
+    age: { type: Number, min: 0 },
+    email: { type: String, required: true, unique: true },
+    skills: [String], // array of strings
+}, { timestamps: true }); // automatically adds createdAt & updatedAt
+
+module.exports = mongoose.model('User', userSchema);
+```
+
+**Explanation:**
+
+* `type` → data type of the field
+* `required` → makes the field mandatory
+* `unique` → ensures no duplicate values
+* `timestamps` → automatic timestamps
+
+---
+
+## 🔹 5. Use the Model (CRUD operations)
+
+```js
+// app.js
+const mongoose = require('mongoose');
+const User = require('./models/User');
+
+// Connect (same as before)
+mongoose.connect("mongodb://127.0.0.1:27017/myDatabase")
+.then(() => console.log("Connected"))
+.catch(err => console.error(err));
+
+async function run() {
+    try {
+        // Create a user
+        const newUser = await User.create({
+            name: "Alice",
+            age: 25,
+            email: "alice@example.com",
+            skills: ["Node.js", "MongoDB"]
+        });
+        console.log("Created User:", newUser);
+
+        // Find all users
+        const users = await User.find();
+        console.log("All Users:", users);
+
+        // Update a user
+        const updatedUser = await User.findOneAndUpdate(
+            { name: "Alice" }, 
+            { age: 26 }, 
+            { new: true } // returns updated document
+        );
+        console.log("Updated User:", updatedUser);
+
+        // Delete a user
+        const deletedUser = await User.findOneAndDelete({ name: "Alice" });
+        console.log("Deleted User:", deletedUser);
+
+    } catch (err) {
+        console.error(err);
+    } finally {
+        mongoose.connection.close();
+    }
+}
+
+run();
+```
+
+---
+
+## 🔹 6. Advantages of Mongoose over Native Driver
+
+| Feature            | Mongoose | Native Driver |
+| ------------------ | -------- | ------------- |
+| Schema validation  | ✅        | ❌             |
+| Object-based       | ✅        | ❌             |
+| Middleware (hooks) | ✅        | ❌             |
+| Easy CRUD          | ✅        | ❌             |
+
+---
+
+## 🔹 7. Summary
+
+* **Define schemas** → structure your data
+* **Create models** → interact with collections like JS objects
+* **Use async/await** → perform CRUD operations easily
+* Mongoose adds **validation**, **timestamps**, and **schema enforcement**
+
+---
+
+If you want, I can make a **small complete project** showing **Express + Mongoose CRUD REST API**, so you can directly practice Task 27 & 28 together.
+
+Do you want me to do that?
+
 
 
