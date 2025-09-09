@@ -3401,3 +3401,139 @@ DELETE http://localhost:3000/api/users/2
 I can also make a **next-level version** where we connect this API to **MongoDB**, so data persists instead of using an in-memory array.
 
 Do you want me to do that?
+
+
+Perfect! Task 23 is about **Error Handling** in Node.js with Express. Let’s break it down clearly.
+
+---
+
+# 🔹 Task 23: Error Handling in Express
+
+## 1. **What is Error Handling?**
+
+* Every application can have errors: invalid input, database failures, server crashes, etc.
+* Instead of crashing, your app should **catch errors and send proper responses**.
+* Express lets you create **centralized error-handling middleware** to manage all errors in one place.
+
+---
+
+## 2. **Types of Errors**
+
+1. **Synchronous errors** → Directly thrown in your code
+2. **Asynchronous errors** → Occur in callbacks or async functions (like `async/await`)
+
+---
+
+## 3. **Basic Example: Error Handling Middleware**
+
+```js
+const express = require("express");
+const app = express();
+const port = 3000;
+
+app.use(express.json());
+
+// --- Sample Route ---
+app.get("/api/data/:id", (req, res, next) => {
+  const id = parseInt(req.params.id);
+  if (isNaN(id)) {
+    // Forward error to middleware
+    const err = new Error("Invalid ID. Must be a number.");
+    err.status = 400;
+    return next(err);
+  }
+
+  // Simulate fetching data
+  const data = { id, name: "Sample Data" };
+  res.json(data);
+});
+
+// --- 404 Handler (Route Not Found) ---
+app.use((req, res, next) => {
+  const err = new Error("Route Not Found");
+  err.status = 404;
+  next(err);
+});
+
+// --- Centralized Error Middleware ---
+app.use((err, req, res, next) => {
+  console.error(err.stack); // Log the error
+  res.status(err.status || 500).json({
+    success: false,
+    message: err.message || "Internal Server Error",
+  });
+});
+
+app.listen(port, () => {
+  console.log(`Server running at http://localhost:${port}`);
+});
+```
+
+---
+
+## 4. **How It Works**
+
+1. **`next(err)`** → Passes the error to Express’s error middleware
+2. **Error Middleware Signature** → `(err, req, res, next)` → Express identifies it as an error handler
+3. **`err.status`** → Lets you send proper HTTP codes (400, 404, 500)
+4. **`err.message`** → User-friendly error message
+5. **404 Handler** → Captures unmatched routes
+
+---
+
+## 5. **Example Test Cases**
+
+| Request                 | Response                                            |
+| ----------------------- | --------------------------------------------------- |
+| `GET /api/data/abc`     | 400 Bad Request → "Invalid ID. Must be a number."   |
+| `GET /api/unknown`      | 404 Not Found → "Route Not Found"                   |
+| Unexpected server error | 500 Internal Server Error → "Internal Server Error" |
+
+---
+
+## 6. **Handling Async Errors with `async/await`**
+
+```js
+app.get("/api/async-data/:id", async (req, res, next) => {
+  try {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) throw { status: 400, message: "Invalid ID" };
+
+    // Simulate async DB fetch
+    const data = await fakeDBFetch(id);
+    res.json(data);
+  } catch (err) {
+    next(err); // Forward error to middleware
+  }
+});
+
+// Fake async function
+function fakeDBFetch(id) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (id > 100) reject({ status: 404, message: "Data not found" });
+      else resolve({ id, name: "Fetched Data" });
+    }, 500);
+  });
+}
+```
+
+---
+
+## 7. **Key Notes**
+
+* Centralized error handling keeps your app **clean and consistent**
+* Always call `next(err)` for async errors
+* Separate **404 handler** and **error middleware**
+* Never expose sensitive info in errors in production (`err.stack` should be logged internally)
+
+---
+
+✅ **Outcome:**
+After this task, your app will **gracefully handle errors**, provide proper HTTP codes, and stay robust even if something goes wrong.
+
+---
+
+If you want, I can show a **full example combining Request Validation + Error Handling**, which is exactly how professional APIs are built.
+
+Do you want me to do that?
