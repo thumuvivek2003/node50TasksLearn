@@ -4005,3 +4005,174 @@ createPost();
 ---
 
 Do you want me to also show you **how to use Axios inside an Express route** (so your API can fetch from another API and return it to your client)? That’s a super common real-world use case 👨‍💻.
+
+
+
+# Task 27 : MongoDB Intro 
+Great 🚀 You’re now moving into **databases with Node.js** — one of the most important skills!
+Your **Task 27** is:
+
+| #  | Task          | Description               | Goal                         |
+| -- | ------------- | ------------------------- | ---------------------------- |
+| 27 | MongoDB Intro | Install & connect MongoDB | Database connectivity basics |
+
+Let’s break it down step by step 👇
+
+---
+
+# 🔹 1. What is MongoDB?
+
+* **MongoDB** is a **NoSQL database** → stores data in **documents** (JSON-like), not tables like SQL.
+* Each record is called a **document**, stored inside a **collection** (similar to a table).
+
+Example Document:
+
+```json
+{
+  "name": "Alice",
+  "age": 25,
+  "skills": ["Node.js", "MongoDB"]
+}
+```
+
+---
+
+# 🔹 2. Install MongoDB
+
+### Option A: Install Locally
+
+* Download from [MongoDB Community Server](https://www.mongodb.com/try/download/community).
+* After install → run:
+
+```bash
+mongod
+```
+
+This starts the **MongoDB server**.
+
+### Option B: Use MongoDB Atlas (Cloud - Easier ✅)
+
+1. Go to [MongoDB Atlas](https://www.mongodb.com/atlas).
+2. Create free cluster.
+3. Add database user (with username/password).
+4. Get **connection string** like:
+
+```
+mongodb+srv://<username>:<password>@cluster0.mongodb.net/test
+```
+
+---
+
+# 🔹 3. Install MongoDB Driver in Node.js
+
+Inside your project:
+
+```bash
+npm install mongodb
+```
+
+---
+
+# 🔹 4. Connect to MongoDB (Basic Example)
+
+```js
+// dbConnect.js
+const { MongoClient } = require("mongodb");
+
+// Replace with your MongoDB URI
+const uri = "mongodb://127.0.0.1:27017"; // for local
+// const uri = "mongodb+srv://<username>:<password>@cluster0.mongodb.net/test"; // for Atlas
+
+const client = new MongoClient(uri);
+
+async function run() {
+  try {
+    // Connect the client
+    await client.connect();
+    console.log("✅ Connected to MongoDB");
+
+    // Select DB & Collection
+    const database = client.db("myDatabase");
+    const users = database.collection("users");
+
+    // Insert one document
+    const result = await users.insertOne({ name: "Alice", age: 25 });
+    console.log("Inserted ID:", result.insertedId);
+
+    // Find documents
+    const allUsers = await users.find().toArray();
+    console.log("Users:", allUsers);
+
+  } catch (err) {
+    console.error("❌ Error:", err);
+  } finally {
+    await client.close();
+  }
+}
+
+run();
+```
+
+---
+
+# 🔹 5. Steps Happening Here
+
+1. Import `MongoClient`.
+2. Connect to MongoDB (`client.connect()`).
+3. Choose **database** (`db("myDatabase")`).
+4. Choose **collection** (`collection("users")`).
+5. Do CRUD (Create, Read, Update, Delete).
+6. Close connection.
+
+---
+
+# 🔹 6. Quick CRUD Operations
+
+```js
+// Insert Many
+await users.insertMany([{ name: "Bob", age: 30 }, { name: "Charlie", age: 35 }]);
+
+// Find One
+const user = await users.findOne({ name: "Alice" });
+console.log("Found:", user);
+
+// Update
+await users.updateOne({ name: "Alice" }, { $set: { age: 26 } });
+
+// Delete
+await users.deleteOne({ name: "Bob" });
+```
+
+---
+
+# 🔹 7. Verify Data
+
+If you installed MongoDB locally → open **Mongo Shell**:
+
+```bash
+mongosh
+use myDatabase
+db.users.find()
+```
+
+---
+
+✅ By completing this task, you’ll know how to:
+
+* Install/setup MongoDB
+* Connect with Node.js
+* Insert, read, update, delete documents
+
+---
+
+👉 Do you want me to show you the **same connection using Mongoose** (a popular ODM that makes MongoDB much easier), or for now you prefer the **native driver** only?
+
+
+
+Here follow the mongo db official documentation for installation 
+run the mongod 
+mongosh
+and than db.users.find()
+
+
+
