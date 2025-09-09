@@ -3687,3 +3687,169 @@ Now you know how to:
 ---
 
 👉 Do you want me to also show you how to **save a Postman Collection** so you can reuse all your API tests later (like a mini API documentation)?
+
+
+Excellent 🚀 You’ve reached **Task 25: Async Programming**.
+This task is crucial because **Node.js is asynchronous by design** – it’s built to handle many tasks at once without blocking. Let’s dive deep.
+
+---
+
+# 🔹 Task 25: Async Programming in Node.js
+
+## 1. **Why Async Programming?**
+
+* JavaScript (and Node.js) is **single-threaded** → It can only do one thing at a time.
+* If you run a **blocking operation** (like reading a big file synchronously), it will stop everything else.
+* Async programming allows Node.js to **handle multiple requests efficiently**.
+
+👉 Example: A server can serve **1000 clients at once** while waiting for a database or file read.
+
+---
+
+## 2. **Async with Callbacks**
+
+### Example 1: File Read (Callback Style)
+
+```js
+const fs = require("fs");
+
+console.log("Start");
+
+// Asynchronous read
+fs.readFile("example.txt", "utf8", (err, data) => {
+  if (err) {
+    return console.error("Error reading file:", err);
+  }
+  console.log("File content:", data);
+});
+
+console.log("End");
+```
+
+📌 Output order:
+
+```
+Start
+End
+File content: (content here)
+```
+
+👉 The `readFile` function **doesn’t block**. Node continues execution, and when the file is ready, the callback runs.
+
+⚠️ **Problem:** Too many callbacks → "Callback Hell" 😵.
+
+---
+
+## 3. **Async with Promises**
+
+Promises solve "callback hell" by making async flows cleaner.
+
+### Example 2: File Read (Promise Style)
+
+```js
+const fs = require("fs").promises;
+
+console.log("Start");
+
+fs.readFile("example.txt", "utf8")
+  .then((data) => {
+    console.log("File content:", data);
+  })
+  .catch((err) => {
+    console.error("Error:", err);
+  });
+
+console.log("End");
+```
+
+📌 Output is still async, but the code looks more structured with `.then()` and `.catch()`.
+
+---
+
+## 4. **Async with `async/await`**
+
+`async/await` makes asynchronous code look **synchronous**.
+
+### Example 3: File Read (async/await)
+
+```js
+const fs = require("fs").promises;
+
+async function readFileExample() {
+  try {
+    console.log("Start");
+    const data = await fs.readFile("example.txt", "utf8");
+    console.log("File content:", data);
+    console.log("End");
+  } catch (err) {
+    console.error("Error:", err);
+  }
+}
+
+readFileExample();
+```
+
+📌 Output order:
+
+```
+Start
+File content: (content here)
+End
+```
+
+👉 This is the **cleanest way** to handle async in modern Node.js.
+
+---
+
+## 5. **Async in APIs (Real Use Case)**
+
+### Example: Simulating Database Calls
+
+```js
+function fakeDBCall(userId) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (userId > 0) {
+        resolve({ id: userId, name: "User " + userId });
+      } else {
+        reject("Invalid userId");
+      }
+    }, 1000);
+  });
+}
+
+async function getUser(userId) {
+  try {
+    console.log("Fetching user...");
+    const user = await fakeDBCall(userId);
+    console.log("User:", user);
+  } catch (err) {
+    console.error("Error:", err);
+  }
+}
+
+getUser(1);   // ✅ Success
+getUser(-5);  // ❌ Error
+```
+
+---
+
+## 6. **Key Notes**
+
+* **Callbacks** → Old style, works but messy.
+* **Promises** → Cleaner, avoids nested callbacks.
+* **async/await** → Modern, preferred in most apps.
+* Always handle errors (`try/catch` for async/await, `.catch()` for promises).
+* Event loop = The "engine" that makes async possible.
+
+---
+
+✅ **Outcome after this task**:
+
+* You can **write async code** using callbacks, promises, and async/await.
+* You understand **non-blocking I/O**, which is why Node.js is fast.
+* You’re ready to work with **real databases & APIs**, which are async by nature.
+
+---
+
+⚡ Do you want me to also explain the **Event Loop** (the engine behind async in Node.js), with a simple diagram and example? That will make this topic crystal clear.
