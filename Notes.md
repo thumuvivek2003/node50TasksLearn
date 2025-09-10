@@ -4806,3 +4806,145 @@ JWT_SECRET=
 If you want, I can make a **mini project example** showing Node.js + MongoDB + JWT authentication **fully using `.env`** to make it clear how environment variables are used in real apps.
 
 Do you want me to do that?
+
+# 33: Logging
+Great — you’re progressing very well in Node.js 🚀.
+Task **33: Logging** is all about tracking what’s happening inside your app, which is crucial for debugging, auditing, and monitoring. Let’s break it down step by step:
+
+---
+
+
+## 🔹 What is Logging?
+
+Logging means recording details of incoming requests, errors, and other important events inside your application.
+
+For example:
+
+* A **developer** needs logs to debug issues.
+* A **system admin** needs logs to monitor server health.
+* A **security analyst** might check logs for suspicious activity.
+
+In Node.js, popular logging libraries are:
+
+* **morgan** → lightweight HTTP request logger (good for Express apps).
+* **winston** → full-featured logging library (for structured logs, files, transports).
+
+---
+
+## 🔹 Option 1: Logging with Morgan (Simple & Quick)
+
+Morgan is mainly used for **logging incoming HTTP requests**.
+
+### Step 1: Install morgan
+
+```bash
+npm install morgan
+```
+
+### Step 2: Use it in your app
+
+```js
+// server.js
+const express = require("express");
+const morgan = require("morgan");
+
+const app = express();
+
+// Use morgan middleware
+app.use(morgan("dev"));  // 'dev' gives concise colored output
+
+// Routes
+app.get("/", (req, res) => {
+  res.send("Hello, Morgan logging!");
+});
+
+app.listen(3000, () => console.log("Server running on port 3000"));
+```
+
+### Output Example (in console)
+
+```
+GET / 200 8.345 ms - 18
+```
+
+✅ Great for debugging during development.
+
+---
+
+## 🔹 Option 2: Logging with Winston (Professional Logging)
+
+Winston allows you to log **to files, console, or external services**. You can set **log levels** (`info`, `warn`, `error`, etc.) and use it in production apps.
+
+### Step 1: Install winston
+
+```bash
+npm install winston
+```
+
+### Step 2: Configure winston
+
+```js
+// logger.js
+const { createLogger, format, transports } = require("winston");
+
+const logger = createLogger({
+  level: "info", // default log level
+  format: format.combine(
+    format.timestamp({ format: "YYYY-MM-DD HH:mm:ss" }),
+    format.printf(info => `${info.timestamp} [${info.level.toUpperCase()}]: ${info.message}`)
+  ),
+  transports: [
+    new transports.Console(),  // logs to console
+    new transports.File({ filename: "app.log" })  // logs to file
+  ]
+});
+
+module.exports = logger;
+```
+
+### Step 3: Use the logger
+
+```js
+// server.js
+const express = require("express");
+const logger = require("./logger");
+
+const app = express();
+
+app.get("/", (req, res) => {
+  logger.info("Home route was accessed");
+  res.send("Hello, Winston logging!");
+});
+
+app.get("/error", (req, res) => {
+  logger.error("Something went wrong!");
+  res.status(500).send("Error occurred!");
+});
+
+app.listen(3000, () => logger.info("Server started on port 3000"));
+```
+
+### Output Example (console & file)
+
+```
+2025-09-10 12:05:23 [INFO]: Server started on port 3000
+2025-09-10 12:06:01 [INFO]: Home route was accessed
+2025-09-10 12:07:15 [ERROR]: Something went wrong!
+```
+
+---
+
+## 🔹 When to Use Which?
+
+* **Morgan** → Best for **request logging** (development/debugging).
+* **Winston** → Best for **application logging** (production monitoring).
+  👉 Many projects use **both together**:
+  Morgan to log HTTP requests, Winston to log everything else.
+
+---
+
+✅ **Task 33 Completed:** You now know how to integrate **morgan** and **winston** for logging in Node.js.
+
+---
+
+Do you want me to show you how to **combine Morgan + Winston** so that HTTP logs also get saved in files for production?
