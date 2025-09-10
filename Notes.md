@@ -4948,3 +4948,158 @@ app.listen(3000, () => logger.info("Server started on port 3000"));
 ---
 
 Do you want me to show you how to **combine Morgan + Winston** so that HTTP logs also get saved in files for production?
+
+# 34: File Uploads
+
+Perfect — Task **34: File Uploads** is an important step 🚀.
+In Node.js, the most popular way to handle file uploads (like images, PDFs, documents) is by using **`multer`**, which is a middleware for Express.
+
+---
+
+# 🔹 Step 1: Install Multer
+
+Run:
+
+```bash
+npm install multer
+```
+
+---
+
+# 🔹 Step 2: Setup Multer in Your App
+
+Multer helps you parse **multipart/form-data**, which is the type of form used when uploading files.
+
+Here’s a **basic setup**:
+
+```js
+// server.js
+const express = require("express");
+const multer = require("multer");
+const path = require("path");
+
+const app = express();
+
+// Configure storage engine
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, "uploads/"); // files will be saved in 'uploads' folder
+  },
+  filename: (req, file, cb) => {
+    // unique filename: filefieldname + timestamp + original extension
+    cb(null, file.fieldname + "-" + Date.now() + path.extname(file.originalname));
+  }
+});
+
+// Initialize upload middleware
+const upload = multer({ storage: storage });
+
+// Routes
+app.get("/", (req, res) => {
+  res.send(`
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+      <input type="file" name="myFile" />
+      <button type="submit">Upload</button>
+    </form>
+  `);
+});
+
+// Handle single file upload
+app.post("/upload", upload.single("myFile"), (req, res) => {
+  console.log(req.file); // file info
+  res.send("File uploaded successfully!");
+});
+
+app.listen(3000, () => console.log("Server running on port 3000"));
+```
+
+---
+
+# 🔹 Step 3: Test File Upload
+
+1. Run the server:
+
+   ```bash
+   node server.js
+   ```
+2. Open `http://localhost:3000`
+3. Select a file and click **Upload**
+4. Check the `uploads/` folder → your file will be saved there.
+
+---
+
+# 🔹 Different Multer Methods
+
+✅ **Single File Upload** (like profile picture):
+
+```js
+app.post("/upload", upload.single("avatar"), (req, res) => {
+  res.send("Single file uploaded!");
+});
+```
+
+✅ **Multiple Files Upload** (like multiple images):
+
+```js
+app.post("/uploads", upload.array("photos", 5), (req, res) => {
+  res.send("Multiple files uploaded!");
+});
+```
+
+Here `5` means max 5 files.
+
+✅ **Different Fields Upload**:
+
+```js
+app.post("/profile", upload.fields([
+  { name: "avatar", maxCount: 1 },
+  { name: "gallery", maxCount: 3 }
+]), (req, res) => {
+  res.send("Files uploaded by fields!");
+});
+```
+
+---
+
+# 🔹 Security Considerations
+
+* Restrict **file types** (e.g., allow only images):
+
+```js
+const upload = multer({
+  storage: storage,
+  fileFilter: (req, file, cb) => {
+    const fileTypes = /jpeg|jpg|png/;
+    const extName = fileTypes.test(path.extname(file.originalname).toLowerCase());
+    if (extName) {
+      cb(null, true);
+    } else {
+      cb("Error: Images Only!");
+    }
+  }
+});
+```
+
+* Limit **file size** (e.g., 2MB max):
+
+```js
+const upload = multer({
+  storage: storage,
+  limits: { fileSize: 2 * 1024 * 1024 }
+});
+```
+
+---
+
+# ✅ Task 34 Summary
+
+* Installed **multer**
+* Configured storage for files
+* Created routes for **single/multiple uploads**
+* Added **file type & size validation** for security
+
+---
+
+👉 Next level: You can store uploaded file **paths in MongoDB** (e.g., saving user profile picture URL).
+
+Do you want me to show how to **integrate file upload + MongoDB (Mongoose)** so uploaded files get linked to users in the database?
