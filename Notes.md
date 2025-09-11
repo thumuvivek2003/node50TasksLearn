@@ -5103,3 +5103,149 @@ const upload = multer({
 👉 Next level: You can store uploaded file **paths in MongoDB** (e.g., saving user profile picture URL).
 
 Do you want me to show how to **integrate file upload + MongoDB (Mongoose)** so uploaded files get linked to users in the database?
+
+# Sending Emails
+Perfect 👍 You’re now on **Task 35: Sending Emails with Nodemailer**. This is a very practical task because almost every real-world app needs email notifications (welcome emails, password resets, invoices, alerts, etc.).
+
+I’ll guide you step by step 👇
+
+---
+
+## 🔹 Step 1: Install Nodemailer
+
+Run this in your Node.js project folder:
+
+```bash
+npm install nodemailer
+```
+
+---
+
+## 🔹 Step 2: Create a Transporter
+
+A **transporter** is the connection to the mail service (Gmail, Outlook, Yahoo, or custom SMTP).
+
+Example using Gmail:
+
+```js
+// mail.js
+const nodemailer = require("nodemailer");
+
+// Create transporter
+const transporter = nodemailer.createTransport({
+  service: "gmail", // you can also use 'yahoo', 'outlook' or custom SMTP
+  auth: {
+    user: "yourEmail@gmail.com",        // your email
+    pass: "yourAppPassword"             // app password (not normal password!)
+  }
+});
+```
+
+⚠️ Note:
+
+* For Gmail, you must **enable 2FA and create an App Password** in Google Account → Security → App passwords.
+* Never use your normal password.
+
+---
+
+## 🔹 Step 3: Send an Email
+
+```js
+const mailOptions = {
+  from: "yourEmail@gmail.com",           // sender
+  to: "recipient@example.com",           // receiver
+  subject: "Hello from Node.js!",        // subject line
+  text: "This is a plain text email!",   // plain text body
+  html: "<h1>Welcome 🎉</h1><p>This is an <b>HTML</b> email.</p>" // HTML body
+};
+
+transporter.sendMail(mailOptions, (err, info) => {
+  if (err) {
+    console.error("Error sending email:", err);
+  } else {
+    console.log("Email sent:", info.response);
+  }
+});
+```
+
+Run it:
+
+```bash
+node mail.js
+```
+
+If everything is correct, you’ll see:
+
+```
+Email sent: 250 OK
+```
+
+and the recipient gets your email 🎉
+
+---
+
+## 🔹 Step 4: Secure with Environment Variables
+
+Instead of hardcoding credentials, use a `.env` file.
+
+**.env**
+
+```env
+EMAIL_USER=yourEmail@gmail.com
+EMAIL_PASS=yourAppPassword
+```
+
+**mail.js**
+
+```js
+require("dotenv").config();
+const nodemailer = require("nodemailer");
+
+const transporter = nodemailer.createTransport({
+  service: "gmail",
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS
+  }
+});
+```
+
+---
+
+## 🔹 Step 5: Advanced Features
+
+✅ **Attachments**
+
+```js
+attachments: [
+  {
+    filename: "report.pdf",
+    path: "./report.pdf"
+  }
+]
+```
+
+✅ **Multiple Recipients**
+
+```js
+to: "a@example.com, b@example.com"
+```
+
+✅ **CC & BCC**
+
+```js
+cc: "manager@example.com",
+bcc: "hidden@example.com"
+```
+
+---
+
+## ✅ Outcome of Task 35
+
+* You can now **send plain text, HTML emails, and attachments**.
+* You know how to **secure email credentials** with `.env`.
+* You’re ready to add **email notifications** to apps (signups, invoices, reminders, etc.).
+
+---
+
+👉 Do you want me to also show you how to connect this with **Express API** (for example: when someone signs up, an automatic welcome email is sent)?
